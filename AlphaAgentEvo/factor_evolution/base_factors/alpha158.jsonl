@@ -1,0 +1,160 @@
+{"name":"KMID","desc":"($close-$open)/$open","expr":"($close-$open)/$open"}
+{"name":"KLEN","desc":"($high-$low)/$open","expr":"($high-$low)/$open"}
+{"name":"KMID2","desc":"($close-$open)/($high-$low+1e-12)","expr":"($close-$open)/($high-$low+1e-12)"}
+{"name":"KUP","desc":"($high-MAX($open,$close))/$open","expr":"($high-MAX($open,$close))/$open"}
+{"name":"KUP2","desc":"($high-MAX($open,$close))/($high-$low+1e-12)","expr":"($high-MAX($open,$close))/($high-$low+1e-12)"}
+{"name":"KLOW","desc":"(MIN($open,$close)-$low)/$open","expr":"(MIN($open,$close)-$low)/$open"}
+{"name":"KLOW2","desc":"(MIN($open,$close)-$low)/($high-$low+1e-12)","expr":"(MIN($open,$close)-$low)/($high-$low+1e-12)"}
+{"name":"KSFT","desc":"(2*$close-$high-$low)/$open","expr":"(2*$close-$high-$low)/$open"}
+{"name":"KSFT2","desc":"(2*$close-$high-$low)/($high-$low+1e-12)","expr":"(2*$close-$high-$low)/($high-$low+1e-12)"}
+{"name":"OPEN0","desc":"Raw price feature normalized by close","expr":"$open/$close"}
+{"name":"HIGH0","desc":"Raw price feature normalized by close","expr":"$high/$close"}
+{"name":"LOW0","desc":"Raw price feature normalized by close","expr":"$low/$close"}
+{"name":"CLOSE0","desc":"Raw price feature normalized by close","expr":"$close/$close"}
+{"name":"VWAP0","desc":"($amount/$volume) normalized by close","expr":"($amount/($volume+1e-12))/$close"}
+{"name":"VOLUME0","desc":"Raw volume normalized by current volume","expr":"$volume/($volume+1e-12)"}
+{"name":"ROC5","desc":"Ref(close,5)/close","expr":"DELAY($close,5)/$close"}
+{"name":"ROC10","desc":"Ref(close,10)/close","expr":"DELAY($close,10)/$close"}
+{"name":"ROC20","desc":"Ref(close,20)/close","expr":"DELAY($close,20)/$close"}
+{"name":"ROC30","desc":"Ref(close,30)/close","expr":"DELAY($close,30)/$close"}
+{"name":"ROC60","desc":"Ref(close,60)/close","expr":"DELAY($close,60)/$close"}
+{"name":"MA5","desc":"SMA(close,5) normalized by close","expr":"TS_MEAN($close,5)/$close"}
+{"name":"MA10","desc":"SMA(close,10) normalized by close","expr":"TS_MEAN($close,10)/$close"}
+{"name":"MA20","desc":"SMA(close,20) normalized by close","expr":"TS_MEAN($close,20)/$close"}
+{"name":"MA30","desc":"SMA(close,30) normalized by close","expr":"TS_MEAN($close,30)/$close"}
+{"name":"MA60","desc":"SMA(close,60) normalized by close","expr":"TS_MEAN($close,60)/$close"}
+{"name":"STD5","desc":"Rolling std of close normalized by close","expr":"TS_STD($close,5)/$close"}
+{"name":"STD10","desc":"Rolling std of close normalized by close","expr":"TS_STD($close,10)/$close"}
+{"name":"STD20","desc":"Rolling std of close normalized by close","expr":"TS_STD($close,20)/$close"}
+{"name":"STD30","desc":"Rolling std of close normalized by close","expr":"TS_STD($close,30)/$close"}
+{"name":"STD60","desc":"Rolling std of close normalized by close","expr":"TS_STD($close,60)/$close"}
+{"name":"BETA5","desc":"Time-trend slope of close over 5, normalized by close","expr":"SLOPE($close,5)/$close"}
+{"name":"BETA10","desc":"Time-trend slope of close over 10, normalized by close","expr":"SLOPE($close,10)/$close"}
+{"name":"BETA20","desc":"Time-trend slope of close over 20, normalized by close","expr":"SLOPE($close,20)/$close"}
+{"name":"BETA30","desc":"Time-trend slope of close over 30, normalized by close","expr":"SLOPE($close,30)/$close"}
+{"name":"BETA60","desc":"Time-trend slope of close over 60, normalized by close","expr":"SLOPE($close,60)/$close"}
+{"name":"RSQR5","desc":"R-squared of close~time over 5","expr":"R_SQUARE($close,5)"}
+{"name":"RSQR10","desc":"R-squared of close~time over 10","expr":"R_SQUARE($close,10)"}
+{"name":"RSQR20","desc":"R-squared of close~time over 20","expr":"R_SQUARE($close,20)"}
+{"name":"RSQR30","desc":"R-squared of close~time over 30","expr":"R_SQUARE($close,30)"}
+{"name":"RSQR60","desc":"R-squared of close~time over 60","expr":"R_SQUARE($close,60)"}
+{"name":"RESI5","desc":"OLS residual of close~time over 5 normalized by close","expr":"RESI($close,5)/$close"}
+{"name":"RESI10","desc":"OLS residual of close~time over 10 normalized by close","expr":"RESI($close,10)/$close"}
+{"name":"RESI20","desc":"OLS residual of close~time over 20 normalized by close","expr":"RESI($close,20)/$close"}
+{"name":"RESI30","desc":"OLS residual of close~time over 30 normalized by close","expr":"RESI($close,30)/$close"}
+{"name":"RESI60","desc":"OLS residual of close~time over 60 normalized by close","expr":"RESI($close,60)/$close"}
+{"name":"MAX5","desc":"Window high normalized by close","expr":"TS_MAX($high,5)/$close"}
+{"name":"MAX10","desc":"Window high normalized by close","expr":"TS_MAX($high,10)/$close"}
+{"name":"MAX20","desc":"Window high normalized by close","expr":"TS_MAX($high,20)/$close"}
+{"name":"MAX30","desc":"Window high normalized by close","expr":"TS_MAX($high,30)/$close"}
+{"name":"MAX60","desc":"Window high normalized by close","expr":"TS_MAX($high,60)/$close"}
+{"name":"MIN5","desc":"Window low normalized by close","expr":"TS_MIN($low,5)/$close"}
+{"name":"MIN10","desc":"Window low normalized by close","expr":"TS_MIN($low,10)/$close"}
+{"name":"MIN20","desc":"Window low normalized by close","expr":"TS_MIN($low,20)/$close"}
+{"name":"MIN30","desc":"Window low normalized by close","expr":"TS_MIN($low,30)/$close"}
+{"name":"MIN60","desc":"Window low normalized by close","expr":"TS_MIN($low,60)/$close"}
+{"name":"QTLU5","desc":"80th pct of close over window, normalized","expr":"TS_QUANTILE($close,5,0.8)/$close"}
+{"name":"QTLU10","desc":"80th pct of close over window, normalized","expr":"TS_QUANTILE($close,10,0.8)/$close"}
+{"name":"QTLU20","desc":"80th pct of close over window, normalized","expr":"TS_QUANTILE($close,20,0.8)/$close"}
+{"name":"QTLU30","desc":"80th pct of close over window, normalized","expr":"TS_QUANTILE($close,30,0.8)/$close"}
+{"name":"QTLU60","desc":"80th pct of close over window, normalized","expr":"TS_QUANTILE($close,60,0.8)/$close"}
+{"name":"QTLD5","desc":"20th pct of close over window, normalized","expr":"TS_QUANTILE($close,5,0.2)/$close"}
+{"name":"QTLD10","desc":"20th pct of close over window, normalized","expr":"TS_QUANTILE($close,10,0.2)/$close"}
+{"name":"QTLD20","desc":"20th pct of close over window, normalized","expr":"TS_QUANTILE($close,20,0.2)/$close"}
+{"name":"QTLD30","desc":"20th pct of close over window, normalized","expr":"TS_QUANTILE($close,30,0.2)/$close"}
+{"name":"QTLD60","desc":"20th pct of close over window, normalized","expr":"TS_QUANTILE($close,60,0.2)/$close"}
+{"name":"RANK5","desc":"Rolling percentile rank of close in window","expr":"TS_RANK($close,5)"}
+{"name":"RANK10","desc":"Rolling percentile rank of close in window","expr":"TS_RANK($close,10)"}
+{"name":"RANK20","desc":"Rolling percentile rank of close in window","expr":"TS_RANK($close,20)"}
+{"name":"RANK30","desc":"Rolling percentile rank of close in window","expr":"TS_RANK($close,30)"}
+{"name":"RANK60","desc":"Rolling percentile rank of close in window","expr":"TS_RANK($close,60)"}
+{"name":"RSV5","desc":"Stochastic oscillator raw %K style","expr":"($close-TS_MIN($low,5))/(TS_MAX($high,5)-TS_MIN($low,5)+1e-12)"}
+{"name":"RSV10","desc":"Stochastic oscillator raw %K style","expr":"($close-TS_MIN($low,10))/(TS_MAX($high,10)-TS_MIN($low,10)+1e-12)"}
+{"name":"RSV20","desc":"Stochastic oscillator raw %K style","expr":"($close-TS_MIN($low,20))/(TS_MAX($high,20)-TS_MIN($low,20)+1e-12)"}
+{"name":"RSV30","desc":"Stochastic oscillator raw %K style","expr":"($close-TS_MIN($low,30))/(TS_MAX($high,30)-TS_MIN($low,30)+1e-12)"}
+{"name":"RSV60","desc":"Stochastic oscillator raw %K style","expr":"($close-TS_MIN($low,60))/(TS_MAX($high,60)-TS_MIN($low,60)+1e-12)"}
+{"name":"IMAX5","desc":"Days since window high (scaled)","expr":"TS_ARGMAX($high,5)/5"}
+{"name":"IMAX10","desc":"Days since window high (scaled)","expr":"TS_ARGMAX($high,10)/10"}
+{"name":"IMAX20","desc":"Days since window high (scaled)","expr":"TS_ARGMAX($high,20)/20"}
+{"name":"IMAX30","desc":"Days since window high (scaled)","expr":"TS_ARGMAX($high,30)/30"}
+{"name":"IMAX60","desc":"Days since window high (scaled)","expr":"TS_ARGMAX($high,60)/60"}
+{"name":"IMIN5","desc":"Days since window low (scaled)","expr":"TS_ARGMIN($low,5)/5"}
+{"name":"IMIN10","desc":"Days since window low (scaled)","expr":"TS_ARGMIN($low,10)/10"}
+{"name":"IMIN20","desc":"Days since window low (scaled)","expr":"TS_ARGMIN($low,20)/20"}
+{"name":"IMIN30","desc":"Days since window low (scaled)","expr":"TS_ARGMIN($low,30)/30"}
+{"name":"IMIN60","desc":"Days since window low (scaled)","expr":"TS_ARGMIN($low,60)/60"}
+{"name":"IMXD5","desc":"(ArgmaxHigh-ArgminLow)/window","expr":"(TS_ARGMAX($high,5)-TS_ARGMIN($low,5))/5"}
+{"name":"IMXD10","desc":"(ArgmaxHigh-ArgminLow)/window","expr":"(TS_ARGMAX($high,10)-TS_ARGMIN($low,10))/10"}
+{"name":"IMXD20","desc":"(ArgmaxHigh-ArgminLow)/window","expr":"(TS_ARGMAX($high,20)-TS_ARGMIN($low,20))/20"}
+{"name":"IMXD30","desc":"(ArgmaxHigh-ArgminLow)/window","expr":"(TS_ARGMAX($high,30)-TS_ARGMIN($low,30))/30"}
+{"name":"IMXD60","desc":"(ArgmaxHigh-ArgminLow)/window","expr":"(TS_ARGMAX($high,60)-TS_ARGMIN($low,60))/60"}
+{"name":"CORR5","desc":"Corr(close, log(volume+1))","expr":"TS_CORR($close,LOG($volume+1),5)"}
+{"name":"CORR10","desc":"Corr(close, log(volume+1))","expr":"TS_CORR($close,LOG($volume+1),10)"}
+{"name":"CORR20","desc":"Corr(close, log(volume+1))","expr":"TS_CORR($close,LOG($volume+1),20)"}
+{"name":"CORR30","desc":"Corr(close, log(volume+1))","expr":"TS_CORR($close,LOG($volume+1),30)"}
+{"name":"CORR60","desc":"Corr(close, log(volume+1))","expr":"TS_CORR($close,LOG($volume+1),60)"}
+{"name":"CORD5","desc":"Corr(price ratio, log(volume ratio+1))","expr":"TS_CORR($close/DELAY($close,1), LOG($volume/DELAY($volume,1)+1), 5)"}
+{"name":"CORD10","desc":"Corr(price ratio, log(volume ratio+1))","expr":"TS_CORR($close/DELAY($close,1), LOG($volume/DELAY($volume,1)+1), 10)"}
+{"name":"CORD20","desc":"Corr(price ratio, log(volume ratio+1))","expr":"TS_CORR($close/DELAY($close,1), LOG($volume/DELAY($volume,1)+1), 20)"}
+{"name":"CORD30","desc":"Corr(price ratio, log(volume ratio+1))","expr":"TS_CORR($close/DELAY($close,1), LOG($volume/DELAY($volume,1)+1), 30)"}
+{"name":"CORD60","desc":"Corr(price ratio, log(volume ratio+1))","expr":"TS_CORR($close/DELAY($close,1), LOG($volume/DELAY($volume,1)+1), 60)"}
+{"name":"CNTP5","desc":"Pct of up days in window","expr":"COUNT($close>DELAY($close,1),5)/5"}
+{"name":"CNTP10","desc":"Pct of up days in window","expr":"COUNT($close>DELAY($close,1),10)/10"}
+{"name":"CNTP20","desc":"Pct of up days in window","expr":"COUNT($close>DELAY($close,1),20)/20"}
+{"name":"CNTP30","desc":"Pct of up days in window","expr":"COUNT($close>DELAY($close,1),30)/30"}
+{"name":"CNTP60","desc":"Pct of up days in window","expr":"COUNT($close>DELAY($close,1),60)/60"}
+{"name":"CNTN5","desc":"Pct of down days in window","expr":"COUNT($close<DELAY($close,1),5)/5"}
+{"name":"CNTN10","desc":"Pct of down days in window","expr":"COUNT($close<DELAY($close,1),10)/10"}
+{"name":"CNTN20","desc":"Pct of down days in window","expr":"COUNT($close<DELAY($close,1),20)/20"}
+{"name":"CNTN30","desc":"Pct of down days in window","expr":"COUNT($close<DELAY($close,1),30)/30"}
+{"name":"CNTN60","desc":"Pct of down days in window","expr":"COUNT($close<DELAY($close,1),60)/60"}
+{"name":"CNTD5","desc":"Up minus down day share","expr":"(COUNT($close>DELAY($close,1),5)-COUNT($close<DELAY($close,1),5))/5"}
+{"name":"CNTD10","desc":"Up minus down day share","expr":"(COUNT($close>DELAY($close,1),10)-COUNT($close<DELAY($close,1),10))/10"}
+{"name":"CNTD20","desc":"Up minus down day share","expr":"(COUNT($close>DELAY($close,1),20)-COUNT($close<DELAY($close,1),20))/20"}
+{"name":"CNTD30","desc":"Up minus down day share","expr":"(COUNT($close>DELAY($close,1),30)-COUNT($close<DELAY($close,1),30))/30"}
+{"name":"CNTD60","desc":"Up minus down day share","expr":"(COUNT($close>DELAY($close,1),60)-COUNT($close<DELAY($close,1),60))/60"}
+{"name":"SUMP5","desc":"Total gains / total abs change (RSI-like)","expr":"SUMIF($close-DELAY($close,1),5,$close>DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),5)+1e-12)"}
+{"name":"SUMP10","desc":"Total gains / total abs change (RSI-like)","expr":"SUMIF($close-DELAY($close,1),10,$close>DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),10)+1e-12)"}
+{"name":"SUMP20","desc":"Total gains / total abs change (RSI-like)","expr":"SUMIF($close-DELAY($close,1),20,$close>DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),20)+1e-12)"}
+{"name":"SUMP30","desc":"Total gains / total abs change (RSI-like)","expr":"SUMIF($close-DELAY($close,1),30,$close>DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),30)+1e-12)"}
+{"name":"SUMP60","desc":"Total gains / total abs change (RSI-like)","expr":"SUMIF($close-DELAY($close,1),60,$close>DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),60)+1e-12)"}
+{"name":"SUMN5","desc":"Total losses / total abs change","expr":"SUMIF(DELAY($close,1)-$close,5,$close<DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),5)+1e-12)"}
+{"name":"SUMN10","desc":"Total losses / total abs change","expr":"SUMIF(DELAY($close,1)-$close,10,$close<DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),10)+1e-12)"}
+{"name":"SUMN20","desc":"Total losses / total abs change","expr":"SUMIF(DELAY($close,1)-$close,20,$close<DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),20)+1e-12)"}
+{"name":"SUMN30","desc":"Total losses / total abs change","expr":"SUMIF(DELAY($close,1)-$close,30,$close<DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),30)+1e-12)"}
+{"name":"SUMN60","desc":"Total losses / total abs change","expr":"SUMIF(DELAY($close,1)-$close,60,$close<DELAY($close,1))/(TS_SUM(ABS($close-DELAY($close,1)),60)+1e-12)"}
+{"name":"SUMD5","desc":"(gains - losses) / total abs change","expr":"(SUMIF($close-DELAY($close,1),5,$close>DELAY($close,1)) - SUMIF(DELAY($close,1)-$close,5,$close<DELAY($close,1))) / (TS_SUM(ABS($close-DELAY($close,1)),5)+1e-12)"}
+{"name":"SUMD10","desc":"(gains - losses) / total abs change","expr":"(SUMIF($close-DELAY($close,1),10,$close>DELAY($close,1)) - SUMIF(DELAY($close,1)-$close,10,$close<DELAY($close,1))) / (TS_SUM(ABS($close-DELAY($close,1)),10)+1e-12)"}
+{"name":"SUMD20","desc":"(gains - losses) / total abs change","expr":"(SUMIF($close-DELAY($close,1),20,$close>DELAY($close,1)) - SUMIF(DELAY($close,1)-$close,20,$close<DELAY($close,1))) / (TS_SUM(ABS($close-DELAY($close,1)),20)+1e-12)"}
+{"name":"SUMD30","desc":"(gains - losses) / total abs change","expr":"(SUMIF($close-DELAY($close,1),30,$close>DELAY($close,1)) - SUMIF(DELAY($close,1)-$close,30,$close<DELAY($close,1))) / (TS_SUM(ABS($close-DELAY($close,1)),30)+1e-12)"}
+{"name":"SUMD60","desc":"(gains - losses) / total abs change","expr":"(SUMIF($close-DELAY($close,1),60,$close>DELAY($close,1)) - SUMIF(DELAY($close,1)-$close,60,$close<DELAY($close,1))) / (TS_SUM(ABS($close-DELAY($close,1)),60)+1e-12)"}
+{"name":"VMA5","desc":"SMA(volume,5) normalized by volume","expr":"TS_MEAN($volume,5)/($volume+1e-12)"}
+{"name":"VMA10","desc":"SMA(volume,10) normalized by volume","expr":"TS_MEAN($volume,10)/($volume+1e-12)"}
+{"name":"VMA20","desc":"SMA(volume,20) normalized by volume","expr":"TS_MEAN($volume,20)/($volume+1e-12)"}
+{"name":"VMA30","desc":"SMA(volume,30) normalized by volume","expr":"TS_MEAN($volume,30)/($volume+1e-12)"}
+{"name":"VMA60","desc":"SMA(volume,60) normalized by volume","expr":"TS_MEAN($volume,60)/($volume+1e-12)"}
+{"name":"VSTD5","desc":"Rolling std of volume normalized","expr":"TS_STD($volume,5)/($volume+1e-12)"}
+{"name":"VSTD10","desc":"Rolling std of volume normalized","expr":"TS_STD($volume,10)/($volume+1e-12)"}
+{"name":"VSTD20","desc":"Rolling std of volume normalized","expr":"TS_STD($volume,20)/($volume+1e-12)"}
+{"name":"VSTD30","desc":"Rolling std of volume normalized","expr":"TS_STD($volume,30)/($volume+1e-12)"}
+{"name":"VSTD60","desc":"Rolling std of volume normalized","expr":"TS_STD($volume,60)/($volume+1e-12)"}
+{"name":"WVMA5","desc":"Vol-weighted volatility / mean (window 5)","expr":"TS_STD(ABS($close/DELAY($close,1)-1)*$volume,5)/(TS_MEAN(ABS($close/DELAY($close,1)-1)*$volume,5)+1e-12)"}
+{"name":"WVMA10","desc":"Vol-weighted volatility / mean (window 10)","expr":"TS_STD(ABS($close/DELAY($close,1)-1)*$volume,10)/(TS_MEAN(ABS($close/DELAY($close,1)-1)*$volume,10)+1e-12)"}
+{"name":"WVMA20","desc":"Vol-weighted volatility / mean (window 20)","expr":"TS_STD(ABS($close/DELAY($close,1)-1)*$volume,20)/(TS_MEAN(ABS($close/DELAY($close,1)-1)*$volume,20)+1e-12)"}
+{"name":"WVMA30","desc":"Vol-weighted volatility / mean (window 30)","expr":"TS_STD(ABS($close/DELAY($close,1)-1)*$volume,30)/(TS_MEAN(ABS($close/DELAY($close,1)-1)*$volume,30)+1e-12)"}
+{"name":"WVMA60","desc":"Vol-weighted volatility / mean (window 60)","expr":"TS_STD(ABS($close/DELAY($close,1)-1)*$volume,60)/(TS_MEAN(ABS($close/DELAY($close,1)-1)*$volume,60)+1e-12)"}
+{"name":"VSUMP5","desc":"Total vol rises / total abs vol change","expr":"SUMIF($volume-DELAY($volume,1),5,$volume>DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),5)+1e-12)"}
+{"name":"VSUMP10","desc":"Total vol rises / total abs vol change","expr":"SUMIF($volume-DELAY($volume,1),10,$volume>DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),10)+1e-12)"}
+{"name":"VSUMP20","desc":"Total vol rises / total abs vol change","expr":"SUMIF($volume-DELAY($volume,1),20,$volume>DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),20)+1e-12)"}
+{"name":"VSUMP30","desc":"Total vol rises / total abs vol change","expr":"SUMIF($volume-DELAY($volume,1),30,$volume>DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),30)+1e-12)"}
+{"name":"VSUMP60","desc":"Total vol rises / total abs vol change","expr":"SUMIF($volume-DELAY($volume,1),60,$volume>DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),60)+1e-12)"}
+{"name":"VSUMN5","desc":"Total vol drops / total abs vol change","expr":"SUMIF(DELAY($volume,1)-$volume,5,$volume<DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),5)+1e-12)"}
+{"name":"VSUMN10","desc":"Total vol drops / total abs vol change","expr":"SUMIF(DELAY($volume,1)-$volume,10,$volume<DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),10)+1e-12)"}
+{"name":"VSUMN20","desc":"Total vol drops / total abs vol change","expr":"SUMIF(DELAY($volume,1)-$volume,20,$volume<DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),20)+1e-12)"}
+{"name":"VSUMN30","desc":"Total vol drops / total abs vol change","expr":"SUMIF(DELAY($volume,1)-$volume,30,$volume<DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),30)+1e-12)"}
+{"name":"VSUMN60","desc":"Total vol drops / total abs vol change","expr":"SUMIF(DELAY($volume,1)-$volume,60,$volume<DELAY($volume,1))/(TS_SUM(ABS($volume-DELAY($volume,1)),60)+1e-12)"}
+{"name":"VSUMD5","desc":"(vol rises - vol drops) / total abs vol change","expr":"(SUMIF($volume-DELAY($volume,1),5,$volume>DELAY($volume,1)) - SUMIF(DELAY($volume,1)-$volume,5,$volume<DELAY($volume,1))) / (TS_SUM(ABS($volume-DELAY($volume,1)),5)+1e-12)"}
+{"name":"VSUMD10","desc":"(vol rises - vol drops) / total abs vol change","expr":"(SUMIF($volume-DELAY($volume,1),10,$volume>DELAY($volume,1)) - SUMIF(DELAY($volume,1)-$volume,10,$volume<DELAY($volume,1))) / (TS_SUM(ABS($volume-DELAY($volume,1)),10)+1e-12)"}
+{"name":"VSUMD20","desc":"(vol rises - vol drops) / total abs vol change","expr":"(SUMIF($volume-DELAY($volume,1),20,$volume>DELAY($volume,1)) - SUMIF(DELAY($volume,1)-$volume,20,$volume<DELAY($volume,1))) / (TS_SUM(ABS($volume-DELAY($volume,1)),20)+1e-12)"}
+{"name":"VSUMD30","desc":"(vol rises - vol drops) / total abs vol change","expr":"(SUMIF($volume-DELAY($volume,1),30,$volume>DELAY($volume,1)) - SUMIF(DELAY($volume,1)-$volume,30,$volume<DELAY($volume,1))) / (TS_SUM(ABS($volume-DELAY($volume,1)),30)+1e-12)"}
+{"name":"VSUMD60","desc":"(vol rises - vol drops) / total abs vol change","expr":"(SUMIF($volume-DELAY($volume,1),60,$volume>DELAY($volume,1)) - SUMIF(DELAY($volume,1)-$volume,60,$volume<DELAY($volume,1))) / (TS_SUM(ABS($volume-DELAY($volume,1)),60)+1e-12)"}

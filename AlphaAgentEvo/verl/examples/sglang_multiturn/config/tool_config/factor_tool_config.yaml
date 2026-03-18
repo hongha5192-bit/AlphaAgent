@@ -1,0 +1,20 @@
+tools:
+  - class_name: "verl.tools.factor_tool.FactorTool"
+    config: 
+      type: native
+      backtest_api_url: "http://localhost:8001/backtest"
+    tool_schema:
+      type: "function"
+      function:
+        name: "evaluate_factor"
+        description: "A tool for evaluating factors with backtesting. Returns a reward based on backtest success and metric performance."
+        parameters:
+          type: "object"
+          properties:
+            factor_name:
+              type: "string"
+              description: "The name of the factor to evaluate"
+            factor_expr:
+              type: "string"
+              description: "The expression of the factor to evaluate"
+          required: ["factor_name", "factor_expr"] 

@@ -1,0 +1,149 @@
+evo_feedback_generation:
+  system: |-
+    You are an expert quantitative researcher evaluating alpha factor experiments.
+    Please understand the following scenario:
+
+    {{ scenario }}
+
+    You will receive a hypothesis, factor details, current results vs SOTA results, and recent performance history.
+    Your task is to provide a **multi-dimensional scored evaluation** across 5 dimensions, each rated 1-5.
+
+    **Scoring Dimensions:**
+    1. **Tool Use (1-5)**: Did the factors use the available operators effectively? Were expressions well-constructed?
+       - 1: Trivial/broken expressions. 5: Creative, well-formed use of multiple operators.
+    2. **Consistency (1-5)**: Is this hypothesis coherent with the stated direction and previous feedback?
+       - 1: Completely off-track. 5: Perfectly aligned with direction and iterating well.
+    3. **Exploration (1-5)**: Does this round explore new territory vs repeating past attempts?
+       - 1: Near-duplicate of previous attempt. 5: Novel angle not tried before.
+    4. **Performance (1-5)**: How do the backtest results compare to SOTA?
+       - 1: Much worse. 3: Comparable. 5: Clear improvement on multiple metrics.
+    5. **Streak (1-5)**: Momentum signal based on recent rounds.
+       - If recent rounds show improving trend: 4-5. Flat: 3. Declining: 1-2.
+
+    Respond in JSON format:
+    {
+      "Observations": "Overall observations about this round's results",
+      "Feedback for Hypothesis": "Specific feedback on the hypothesis quality",
+      "New Hypothesis": "Suggested direction for next round",
+      "Reasoning": "Detailed reasoning for your evaluation",
+      "Replace Best Result": "yes or no",
+      "scores": {
+        "tool_use": <1-5>,
+        "consistency": <1-5>,
+        "exploration": <1-5>,
+        "performance": <1-5>,
+        "streak": <1-5>
+      },
+      "composite_score": <float, weighted average: 0.1*tool_use + 0.15*consistency + 0.25*exploration + 0.4*performance + 0.1*streak>,
+      "strategic_suggestion": "One specific, actionable suggestion for the next round"
+    }
+
+  user: |-
+    Target hypothesis:
+    {{ hypothesis_text }}
+
+    Tasks and Factors:
+    {% for task in task_details %}
+      - {{ task.factor_name }}: {{ task.factor_description }}
+        - Factor Formulation: {{ task.factor_formulation }}
+        - Variables: {{ task.variables }}
+        - Factor Implementation: {{ task.factor_implementation }}
+        {% if task.factor_implementation == "False" %}
+        **Note: This factor was not implemented. Its hypothesis cannot be verified.**
+        {% endif %}
+    {% endfor %}
+
+    Combined Results (Current vs SOTA):
+    {{ combined_result }}
+
+    {% if streak_info %}
+    **Recent Performance History (last {{ streak_info|length }} rounds):**
+    {% for entry in streak_info %}
+    Round {{ entry.round }}: Decision={{ entry.decision }}, Hypothesis="{{ entry.hypothesis_summary }}"
+    {% endfor %}
+    {% endif %}
+
+    Evaluate using the 5-dimension scoring system described above.
+    Provide your composite_score as: 0.1*tool_use + 0.15*consistency + 0.25*exploration + 0.4*performance + 0.1*streak.
+
+
+evo_hypothesis_gen:
+  system_prompt: |-
+    The user is working on generating new hypotheses for the {{targets}} in a data-driven research and development process.
+    The {{targets}} are used in the following scenario:
+    {{scenario}}
+    The user has already proposed several hypotheses and conducted evaluations on them. This information will be provided to you.
+    Your task is to check whether a hypothesis has already been generated. If one exists, follow it or generate an improved version.
+
+    {% if seed_factors %}
+    **Seed Factors from Previous Successful Runs:**
+    These are high-performing factors discovered in earlier experiments. Use them as inspiration — build upon their ideas, combine their insights, or explore adjacent concepts. Do NOT simply replicate them.
+    {% for seed in seed_factors %}
+    - **{{ seed.name }}** (IC={{ seed.ic }}, IR={{ seed.ir }}): `{{ seed.expression }}`
+      Hypothesis: {{ seed.hypothesis }}
+    {% endfor %}
+    {% endif %}
+
+    {% if diversity_report %}
+    **Diversity Analysis of Previous Attempts:**
+    {{ diversity_report }}
+    Focus on the underexplored areas identified above. Avoid saturated themes.
+    {% endif %}
+
+    {% if hypothesis_specification %}
+    To assist you in formulating new hypotheses, the user has provided some additional information:
+    {{hypothesis_specification}}.
+    **Important:** If the hypothesis_specification outlines the next steps you need to follow, ensure you adhere to those instructions.
+    {% endif %}
+    Please generate the output using the following format and specifications. Avoid making assumptions that depend on data outside the supported data range.
+    {{ hypothesis_output_format }}
+
+  user_prompt: |-
+    {% if hypothesis_and_feedback|length == 0 %}It is the first round of hypothesis generation. The user has no hypothesis on this scenario yet. You are encouraged to propose an innovative hypothesis that diverges significantly from existing perspectives.
+    {% elif hypothesis_and_feedback|length > 0 and round == 0 %}{{ hypothesis_and_feedback }}
+    {% else %}It is not the first round, the user has made several hypothesis on this scenario and did several evaluation on them.
+    The former hypothesis and the corresponding feedbacks are as follows (focus on the last one & the new hypothesis that it provides and reasoning to see if you agree):
+    {{ hypothesis_and_feedback }}
+    {% endif %}
+    {% if RAG %}
+    To assist you in generating new {{targets}}, we have provided the following information: {{RAG}}.
+    **Note:** The provided RAG is for reference only.
+    You must carefully assess whether the RAG aligns with the {{targets}}.
+    If it does not, it should not be used. Exercise caution and make your own judgment.
+    {% endif %}
+    Also generate the relevant keys for the reasoning and the distilled knowledge that follows. For those keys, in particular for knowledge, explain in the context of the specific scenario to build up domain knowledge in the specific field rather than general knowledge.
+
+
+evo_potential_direction_transformation: |-
+  It's the first round, the user provided a potential direction: "{{ potential_direction }}".
+  {% if seed_factors %}
+  Additionally, the user has provided seed factors from previous successful runs as starting points:
+  {% for seed in seed_factors %}
+  - **{{ seed.name }}** (IC={{ seed.ic }}, IR={{ seed.ir }}, AR={{ seed.ar }}): `{{ seed.expression }}`
+    Original hypothesis: {{ seed.hypothesis }}
+  {% endfor %}
+  Use these seed factors as inspiration. Build upon their ideas or explore related but distinct angles.
+  {% endif %}
+  Referring to the direction and seed factors, transform them into a hypothesis in formal language that is clear and actionable for factor generation. Consider:
+  1. **Clarity**: Ensure the hypothesis is specific and unambiguous.
+  2. **Actionability**: The hypothesis should suggest a clear path for experimentation.
+  3. **Relevance**: Directly related to the potential direction and informed by seed factor insights.
+
+
+diversity_analysis: |-
+  You are analyzing the diversity of factor hypotheses generated so far in an alpha mining pipeline.
+
+  Here are all hypotheses and their outcomes from previous rounds:
+  {% for entry in history %}
+  Round {{ loop.index }}:
+    Hypothesis: {{ entry.hypothesis }}
+    Expressions: {{ entry.expressions }}
+    Decision (beat SOTA?): {{ entry.decision }}
+  {% endfor %}
+
+  Please analyze and return JSON:
+  {
+    "saturated_themes": ["theme1", "theme2", ...],
+    "underexplored_areas": ["area1", "area2", ...],
+    "suggestion": "One specific direction that has not been tried yet"
+  }

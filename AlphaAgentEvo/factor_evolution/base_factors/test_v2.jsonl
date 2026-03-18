@@ -1,0 +1,99 @@
+{"name": "VWAP_ELG_DOM_RECLAIM", "expr": "(((TS_MEAN($buy_elg_amount,5) > TS_MEAN($sell_elg_amount,5)) & ($close > ($amount/$volume)) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(TS_MEAN($buy_elg_amount,5)/TS_MEAN($sell_elg_amount,5), $industry)) : nan)", "Information_Ratio_with_cost": -1.7844}
+{"name": "SCALE_IND_NETFLOW", "expr": "((SCALE(INDUSTRY_NEUTRALIZE($net_mf_vol,$industry),1.0) > 0) & ($return > 0)) ? RANK(SCALE(INDUSTRY_NEUTRALIZE($net_mf_vol,$industry),1.0)) : nan", "Information_Ratio_with_cost": -1.3568}
+{"name": "CANDLE_SHADOW_SKEW", "expr": "(($high-MAX($open,$close)) - (MIN($open,$close)-$low))/($high-$low+1e-12)", "Information_Ratio_with_cost": -1.6336}
+{"name": "ATR_CHOPPINESS_PROXY", "expr": "TS_SUM(ATR($high,$low,$close,14),14)/(TS_MAX($high,14)-TS_MIN($low,14)+1e-12)", "Information_Ratio_with_cost": -1.024}
+{"name": "VWAP_PERSISTENCE_STREAK", "expr": "((COUNT($close > ($amount/$volume),5) >= 4) ? RANK(INDUSTRY_NEUTRALIZE(COUNT($close > ($amount/$volume),5), $industry)) : nan)", "Information_Ratio_with_cost": -0.4517}
+{"name": "REVERSE_THREE_BLACK_CROWS", "expr": "((DELTA($close,3) < -0.05 * $close) & ($close > DELAY($close,1))) ? RANK($close) : nan", "Information_Ratio_with_cost": -0.2473}
+{"name": "MONEYFLOW_BREAKOUT", "expr": "(($net_mf_amount > 0) & ($close >= TS_MAX($close,30))) ? RANK($net_mf_amount) : nan", "Information_Ratio_with_cost": -1.1622}
+{"name": "ROLLING_QUANTILE_PRESS", "expr": "($close-TS_QUANTILE($close,60,0.8)) / (TS_QUANTILE($close,60,0.8)-TS_QUANTILE($close,60,0.2)+1e-12)", "Information_Ratio_with_cost": -0.7424}
+{"name": "ZZ_BREAK_PREV_TOP_120", "expr": "($close > ZIGZAG_TOP($close,2)) ? RANK($close / ZIGZAG_TOP($close,2)) : nan", "Information_Ratio_with_cost": -0.9313}
+{"name": "SURGE_BREAK_CONFIRM", "expr": "(($close>TS_MAX(DELAY($close,1),30)) & ($volume>TS_MEAN($volume,20))) ? 1 : -1", "Information_Ratio_with_cost": -1.8344}
+{"name": "CHGEO_CONCT_RISE_WITH_UPMOVE", "expr": "(((DELTA($chip_conct_90,5) > 0) & (TS_PCTCHANGE($close,5) > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(DELTA($chip_conct_90,5), $industry)) : nan)", "Information_Ratio_with_cost": -0.4796}
+{"name": "ONINTRA_INTRADAY_BREADTH3", "expr": "((COUNT(($close/$open>1),3) >= 2) ? RANK(INDUSTRY_NEUTRALIZE(COUNT(($close/$open>1),3), $industry)) : nan)", "Information_Ratio_with_cost": -2.4195}
+{"name": "LOW_TO_HIGH_SPIKE", "expr": "(($low < 0.95 * $close) & ($volume > TS_MEAN($volume,10))) ? RANK($close / $low) : nan", "Information_Ratio_with_cost": 0.364}
+{"name": "BUY_LG_BREAKOUT", "expr": "((TS_MEAN($buy_lg_vol, 5) > TS_MEAN($sell_lg_vol, 5)) & ($close >= TS_MAX($close, 60))) ? RANK(TS_MEAN($buy_lg_vol, 5) / TS_MEAN($sell_lg_vol, 5)) : 0", "Information_Ratio_with_cost": -2.0666}
+{"name": "LT_RANGE_ST_ZZ_UP", "expr": "((TS_STD($close,240) < 0.1 * TS_MEAN($close,240)) & ($close > ZIGZAG_TOP($close,2))) ? RANK($close / ZIGZAG_TOP($close,2)) : nan", "Information_Ratio_with_cost": -0.2825}
+{"name": "BENCH_COHERENCE", "expr": "TS_CORR($return,$bench_return,60) - TS_CORR($return,$bench_return,20)", "Information_Ratio_with_cost": -1.0215}
+{"name": "BB_WIDTH_PCTILE_BREAK", "expr": "((((BB_UPPER($close,20) - BB_LOWER($close,20)) / $close) < PERCENTILE(((BB_UPPER($close,20) - BB_LOWER($close,20)) / $close), 0.2)) & ($close > BB_UPPER($close,20))) ? RANK($close / BB_UPPER($close,20)) : nan", "Information_Ratio_with_cost": 1.0601}
+{"name": "ARGMAX_NEAR_HIGH_FLOW", "expr": "((TS_ARGMAX($high,60) <= 3) & (TS_SUM($net_mf_amount,3) > 0)) ? RANK($close / TS_MAX($close,60)) : nan", "Information_Ratio_with_cost": -0.5774}
+{"name": "BARSLAST_PULLBACK_BUY", "expr": "((BARSLAST($return < 0) <= 2) & (TS_SUM($net_mf_amount,3) > 0)) ? RANK($return) : nan", "Information_Ratio_with_cost": -0.0552}
+{"name": "ROLLING_SHARPE_PROXY", "expr": "TS_MEAN($return,20) / (TS_STD($return,20)+1e-12)", "Information_Ratio_with_cost": -0.7498}
+{"name": "SPRING_REBOUND", "expr": "(($close-TS_MIN($low,20))/(TS_MAX($high,20)-TS_MIN($low,20)+1e-12)<0.2) ? (TS_RANK($close,5)-0.5) : -0.5(TS_RANK($close,5)-0.5)", "Information_Ratio_with_cost": -0.9377}
+{"name": "PIVOT_DISTANCE_SCORE", "expr": "(($close-TS_MEAN($close,20)) / (TS_STD($close,20)+1e-12)) - (($close-TS_MEAN($close,60)) / (TS_STD($close,60)+1e-12))", "Information_Ratio_with_cost": -2.0971}
+{"name": "LOG_PRICE_OVER_COST50_MF", "expr": "(($close > $cost_50pct) & (TS_SUM($net_mf_vol,3) > 0)) ? RANK(LOG($close / $cost_50pct)) : nan", "Information_Ratio_with_cost": -0.9322}
+{"name": "MEAN_REVERT_COST_BAND", "expr": "-($close-$cost_50pct)/($cost_85pct-$cost_15pct+1e-12)", "Information_Ratio_with_cost": -0.1787}
+{"name": "EXPO_UPSIDE_CAPTURE_HIGH", "expr": "(((SUMIF($return,20,$bench_return>0) > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(SUMIF($return,20,$bench_return>0)/(SUMIF($bench_return,20,$bench_return>0)+0.0001), $industry)) : nan)", "Information_Ratio_with_cost": 0.6348}
+{"name": "REL_AMOUNT_SHARE_GAIN", "expr": "(((TS_MEAN($amount,5) / TS_MEAN($bench_amount,5)) > (TS_MEAN($amount,20) / TS_MEAN($bench_amount,20))) & ($return > 0)) ? RANK((TS_MEAN($amount,5) / TS_MEAN($bench_amount,5)) / (TS_MEAN($amount,20) / TS_MEAN($bench_amount,20))) : nan", "Information_Ratio_with_cost": -0.9116}
+{"name": "VOLATILE_THEN_TREND_120", "expr": "((TS_STD($return,30) > 0.03) & (TS_PCTCHANGE($close,30) > 0.05)) ? RANK($close / DELAY($close,30)) : nan", "Information_Ratio_with_cost": 0.188}
+{"name": "ZIGZAG_TRI_SWING_RATIO", "expr": "(ZIGZAG_TOP($close,1,0.08)-ZIGZAG_BOTTOM($close,1,0.08)) / (ZIGZAG_TOP($close,2,0.08)-ZIGZAG_BOTTOM($close,2,0.08)+1e-12)", "Information_Ratio_with_cost": -1.7172}
+{"name": "REGIME_CLASSIFIER_SOFT", "expr": "SIGN(SLOPE($close,30)) * (TS_STD($close,5)/TS_STD($close,30) - 1)", "Information_Ratio_with_cost": -0.5881}
+{"name": "CHGEO_TOPBAND_STRETCH_BREAK", "expr": "(((((($cost_95pct - $cost_85pct)/$close) > (($cost_15pct - $cost_5pct)/$close)) & ($close > $cost_85pct) & ($amount > PERCENTILE($amount,0.3)))) ? RANK(INDUSTRY_NEUTRALIZE(($cost_95pct - $cost_85pct)/$close, $industry)) : nan)", "Information_Ratio_with_cost": -0.6678}
+{"name": "LT_CONSOL_ST_SURGE", "expr": "((TS_STD($close,120) < 0.05 * TS_MEAN($close,120)) & (TS_PCTCHANGE($close,5) > 0.03)) ? RANK($close / DELAY($close,5)) : nan", "Information_Ratio_with_cost": -0.8344}
+{"name": "FLOOR_REL_INTRADAY_EDGE", "expr": "(FLOOR(100*((($close-$open)/$open) - (($bench_close-$bench_open)/$bench_open))) >= 1) ? RANK((($close-$open)/$open) - (($bench_close-$bench_open)/$bench_open)) : nan", "Information_Ratio_with_cost": -1.9726}
+{"name": "LIQ_AMIHUD_LOW_TREND", "expr": "((($amount > PERCENTILE($amount,0.3)) & (DECAYLINEAR(SQRT($return*$return)/$amount,20) < TS_MEDIAN(SQRT($return*$return)/$amount,60)) & (EMA($close,5) > EMA($close,20))) ? RANK(INDUSTRY_NEUTRALIZE(1/(DECAYLINEAR(SQRT($return*$return)/$amount,20)+0.0001), $industry)) : nan)", "Information_Ratio_with_cost": -1.9902}
+{"name": "LOWDAY_REBOUND_SCORE", "expr": "($close-TS_MIN($low, LOWDAY($low,60)+1))/(TS_MAX($high, LOWDAY($low,60)+1)-TS_MIN($low, LOWDAY($low,60)+1)+1e-12)", "Information_Ratio_with_cost": -1.5592}
+{"name": "PCTILE_OUTPERFORM", "expr": "(($return > PERCENTILE($return,0.8)) & ($bench_return < 0)) ? RANK($return) : nan", "Information_Ratio_with_cost": -1.1446}
+{"name": "ZZ_CUP_SHAPE", "expr": "(($close > ZIGZAG_TOP($close,1)) & (ZIGZAG_BOTTOM_DAYS($close,1) > 5)) ? RANK($close / ZIGZAG_TOP($close,1)) : nan", "Information_Ratio_with_cost": -1.4621}
+{"name": "EXPO_VOL_CORR_REGIME_SWITCH", "expr": "(((DELTA(TS_CORR($volume,$bench_volume,30),10) < 0) & ($return > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(-DELTA(TS_CORR($volume,$bench_volume,30),10), $industry)) : nan)", "Information_Ratio_with_cost": -1.6095}
+{"name": "TREND_WITH_FLOW", "expr": "SLOPE($close,15) * TS_CORR($close-DELAY($close,1), $net_mf_amount, 15)", "Information_Ratio_with_cost": -1.7631}
+{"name": "VOL_RISE_FADE", "expr": "($volume/TS_MEAN($volume,20)) - ($volume/TS_MEAN($volume,60))", "Information_Ratio_with_cost": -0.218}
+{"name": "DEEP_PULLBACK_RECOVERY", "expr": "(($close > (ZIGZAG_BOTTOM($close,1) + ZIGZAG_TOP($close,1)) / 2) & ($close < ZIGZAG_TOP($close,1))) ? RANK($close) : nan", "Information_Ratio_with_cost": -2.0343}
+{"name": "BODY_TO_RANGE_ACCEL", "expr": "DELTA((MAX($open,$close)-MIN($open,$close))/($high-$low+1e-12),3)", "Information_Ratio_with_cost": -0.8026}
+{"name": "ZZ_DOWN_UP_DOWN_40", "expr": "((ZIGZAG_TOP_DAYS($close,1) > ZIGZAG_BOTTOM_DAYS($close,1)) & ($close < ZIGZAG_TOP($close,1))) ? RANK(ZIGZAG_TOP($close,1) / $close) : nan", "Information_Ratio_with_cost": -2.4299}
+{"name": "WMA_ELG_IMB_BENCH_SHIELD", "expr": "((WMA(($buy_elg_vol - $sell_elg_vol),5) > 0) & ($bench_return <= 0)) ? RANK(WMA(($buy_elg_vol - $sell_elg_vol),5)) : nan", "Information_Ratio_with_cost": 0.0512}
+{"name": "LOW_BREAK_FAKEOUT", "expr": "(($close > ZIGZAG_BOTTOM($close,1)) & (DELAY($close,1) < ZIGZAG_BOTTOM($close,1))) ? RANK($close / ZIGZAG_BOTTOM($close,1)) : nan", "Information_Ratio_with_cost": 0.0027}
+{"name": "BENCH_RELATIVE_VOL", "expr": "TS_STD($return-$bench_return,20)", "Information_Ratio_with_cost": -0.5741}
+{"name": "CCI_RISING", "expr": "((CCI($high,$low,$close,14) > 0) & (CCI($high,$low,$close,14) > DELAY(CCI($high,$low,$close,14),3))) ? RANK(CCI($high,$low,$close,14)) : nan", "Information_Ratio_with_cost": -1.7494}
+{"name": "CHGEO_MEDIAN_RECLAIM_INFLOW", "expr": "((($close > $cost_50pct) & (DELAY($close,1) <= $cost_50pct) & (TS_SUM($net_mf_amount,3) > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE($close/$cost_50pct, $industry)) : nan)", "Information_Ratio_with_cost": -0.195}
+{"name": "ZIGZAG_RETREAT_SPEED", "expr": "($close - ZIGZAG_TOP($close,1,0.1)) / (ZIGZAG_TOP_DAYS($close,1)+1e-12)", "Information_Ratio_with_cost": -1.5015}
+{"name": "EXPO_BENCH_NEAR_LOW_STRONG_CLOSE", "expr": "(((LOWDAY($bench_low,60) <= 3) & ($close > $open) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(($close-$open)/$open, $industry)) : nan)", "Information_Ratio_with_cost": -0.0877}
+{"name": "BENCH_RELATIVE_STRENGTH", "expr": "TS_SUM($return-$bench_return,20)", "Information_Ratio_with_cost": -1.1936}
+{"name": "SIGN_COST50_MOM", "expr": "((SIGN($close - $cost_50pct) > 0) & ($net_mf_amount > 0)) ? RANK(($close - $cost_50pct) / $cost_50pct) : nan", "Information_Ratio_with_cost": -1.7174}
+{"name": "SWING_TIME_RATIO", "expr": "ZIGZAG_TOP_DAYS($close,1)/(ZIGZAG_BOTTOM_DAYS($close,1)+1e-12)", "Information_Ratio_with_cost": -1.3058}{"name": "IND_NEUTRAL_RELRET_STRONG", "expr": "(ZSCORE(INDUSTRY_NEUTRALIZE($return - $bench_return,$industry)) > 1) ? RANK(ZSCORE(INDUSTRY_NEUTRALIZE($return - $bench_return,$industry))) : nan", "Information_Ratio_with_cost": -0.9324}
+{"name": "BB_BAND_WALK", "expr": "COUNT($close>BB_MIDDLE($close,20),10)/10 - COUNT($close<BB_MIDDLE($close,20),10)/10", "Information_Ratio_with_cost": -0.584}
+{"name": "DDREC_LONG_DD_BOUNCE", "expr": "(((HIGHDAY($high,120) > 50) & ($return > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE($return, $industry)) : nan)", "Information_Ratio_with_cost": -1.663}
+{"name": "BENCH_ARGMIN_RECOVERY_ELG", "expr": "((TS_ARGMIN($bench_low,60) <= 3) & (TS_SUM($buy_elg_vol - $sell_elg_vol,3) > 0) & ($close > EMA($close,20))) ? RANK(TS_SUM($buy_elg_vol - $sell_elg_vol,3)) : nan", "Information_Ratio_with_cost": -0.8997}
+{"name": "EXTREME_POSITION_INDICATOR", "expr": "POW(ABS(($close-TS_MIN($low,60))/(TS_MAX($high,60)-TS_MIN($low,60)+1e-12)-0.5)*2,3)*SIGN(SLOPE($close,5))", "Information_Ratio_with_cost": -0.8}
+{"name": "LIQ_IMBALANCE_PRICE_IMPACT_OPT", "expr": "((TS_SUM($net_mf_amount,3) > 0) & (TS_PCTCHANGE($close,3) > 0) & (TS_STD($return,10) < 0.02)) ? RANK(TS_SUM($net_mf_amount,3) / (($high-$low)+0.0001)) : nan", "Information_Ratio_with_cost": 0.8162}
+{"name": "LIQ_VWAP_RECLAIM_OPT", "expr": "((($close < ($amount/$volume)) & ($net_mf_amount > 0) & (TS_SUM($net_mf_amount,3) > 0))) ? RANK(($amount/$volume)/$close) : nan", "Information_Ratio_with_cost": 1.8728}
+{"name": "CHIP_RELAX_PRESSURE", "expr": "(DELTA($chip_conct_90,3) < -0.05 & $close > DELAY($close,1)) ? RANK($close) : nan", "Information_Ratio_with_cost": -1.4458}
+{"name": "CHIP_WINNER_COMBO", "expr": "(($winner_rate > 0.7) & ($chip_conct_90 > 0.6)) ? RANK($winner_rate * $chip_conct_90) : nan", "Information_Ratio_with_cost": -1.2474}
+{"name": "DDREC_POST_DRAWDOWN_RANGE_BRK", "expr": "((((TS_MAX($close,60)-$close)/TS_MAX($close,60) > 0.1) & ($close >= TS_MAX($close,20)) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE($close/TS_MAX($close,20), $industry)) : nan)", "Information_Ratio_with_cost": -0.0888}
+{"name": "REL_AMOUNT_MOM", "expr": "((TS_PCTCHANGE($amount,10) - TS_PCTCHANGE($bench_amount,10) > 0) & ($close > EMA($close,20))) ? RANK(TS_PCTCHANGE($amount,10) - TS_PCTCHANGE($bench_amount,10)) : nan", "Information_Ratio_with_cost": -1.406}
+{"name": "HIGH_TIGHT_FLAG", "expr": "(($close > ZIGZAG_TOP($close,1)) & (TS_STD($close,5) < 0.01 * $close)) ? RANK($close / ZIGZAG_TOP($close,1)) : nan", "Information_Ratio_with_cost": -1.085}
+{"name": "CHIP_CONCENT_SPREAD", "expr": "$chip_conct_90 - $chip_conct_70", "Information_Ratio_with_cost": -0.5564}
+{"name": "LOWDAY_SIGNAL", "expr": "(($close <= 1.02 * TS_MIN($close,20)) & ($return > 0)) ? RANK($return) : nan", "Information_Ratio_with_cost": 0.3804}
+{"name": "WINRATE_PULLBK", "expr": "(($winner_rate > 0.7) & (TS_PCTCHANGE($close,5) < -0.03)) ? RANK($winner_rate) : nan", "Information_Ratio_with_cost": 0.7825}
+{"name": "TREND_CONSISTENCY_R2", "expr": "R_SQUARE($close,60) + R_SQUARE($close,20)", "Information_Ratio_with_cost": -0.0793}
+{"name": "CHIP_RATIO_TIGHTEN_UP", "expr": "((DELTA($chip_conct_70 / $chip_conct_90,5) < 0) & (TS_PCTCHANGE($close,5) > 0)) ? RANK(-DELTA($chip_conct_70 / $chip_conct_90,5)) : nan", "Information_Ratio_with_cost": -0.7647}
+{"name": "LOW_VOL_CHIP_HIGH", "expr": "((TS_STD($return,10) < 0.015) & ($chip_conct_90 > 0.6)) ? RANK($chip_conct_90 / TS_STD($return,10)) : nan", "Information_Ratio_with_cost": -0.3087}
+{"name": "CAPTURE_EFFICIENCY_DAILY", "expr": "(MAX($open,$close)-MIN($open,$close))/($high-$low+1e-12) * SIGN($close-$open)", "Information_Ratio_with_cost": -2.429}
+{"name": "REG_RESI_SPIKE", "expr": "TS_ZSCORE(REGRESI($close,$bench_close,60),20)", "Information_Ratio_with_cost": -2.0064}
+{"name": "COST_BREAK_EFFICIENCY", "expr": "($close>$cost_85pct) ? ($close- $cost_85pct)/(TS_STD($close,20)+1e-12) : -($cost_15pct - $close)/(TS_STD($close,20)+1e-12)", "Information_Ratio_with_cost": -1.2006}
+{"name": "ATR_PULLBACK_ENTRY", "expr": "-(TS_MIN($low,5)-$close)/(ATR($high,$low,$close,14)+1e-12)", "Information_Ratio_with_cost": -2.0432}
+{"name": "FLOATING_REBOUND", "expr": "(($close < $cost_5pct) & ($close > DELAY($close,1))) ? RANK($close / $cost_5pct) : nan", "Information_Ratio_with_cost": 0.0804}
+{"name": "HEIGHT_RESISTANCE_FORCE", "expr": "($high-$close)/($high-$low+1e-12)*SQRT(($close-TS_MIN($low,60))/(TS_MAX($high,60)-TS_MIN($low,60)+1e-12))", "Information_Ratio_with_cost": 0.1034}
+{"name": "HIGHER_LOW_CONFIRMED", "expr": "((ZIGZAG_BOTTOM($close,1) > ZIGZAG_BOTTOM($close,2)) & ($close > $open)) ? RANK($close / ZIGZAG_BOTTOM($close,2)) : nan", "Information_Ratio_with_cost": -2.0325}
+{"name": "WEIGHT_AVG_CROSS", "expr": "(($close > $weight_avg) & (TS_SUM($net_mf_amount,3) > 0)) ? RANK($close / $weight_avg) : nan", "Information_Ratio_with_cost": -0.5154}
+{"name": "WINNER_SPIKE", "expr": "($winner_rate > DELAY($winner_rate,1) * 1.2) ? RANK($winner_rate) : nan", "Information_Ratio_with_cost": -2.0736}
+{"name": "ROLLING_ENTROPY_PROXY", "expr": "-TS_MEAN(($return/ (ABS($return)+1e-12)) * LOG(ABS($return)+1e-12),20)", "Information_Ratio_with_cost": -1.1022}
+{"name": "ZIGZAG_ADVANCE_SPEED", "expr": "(ZIGZAG_BOTTOM($close,1,0.05) - $close) / (ZIGZAG_BOTTOM_DAYS($close,1)+1e-12)", "Information_Ratio_with_cost":  0.4716}
+{"name": "DELTA_WEIGHTED_GAIN", "expr": "(DELTA($close,5) > 0 & ($close > $weight_avg)) ? RANK($close / $weight_avg) : nan", "Information_Ratio_with_cost": -1.3224}
+{"name": "REG_BETA_VOL_FILTER", "expr": "REGBETA($return,$bench_return,60) * (TS_STD($return,5)/TS_STD($return,60))", "Information_Ratio_with_cost": 0.284}
+{"name": "ZZ_3WAVE_DOWN_240", "expr": "((ZIGZAG_BOTTOM($close,1) < ZIGZAG_BOTTOM($close,2)) & (ZIGZAG_BOTTOM($close,2) < ZIGZAG_BOTTOM($close,3))) ? RANK(ZIGZAG_TOP($close,3) / $close) : nan", "Information_Ratio_with_cost": -1.7704}
+{"name": "VOL_ELEPHANT_FOOTPRINT", "expr": "TS_CORR($close-DELAY($close,1), $volume, 20) * ($volume/TS_MEAN($volume,20))", "Information_Ratio_with_cost": -1.9362}
+{"name": "LOW_VOL_HIGH_RETURN", "expr": "((TS_MEAN($return,10) > 0) & (TS_STD($return,10) < 0.02)) ? RANK(TS_MEAN($return,10)) : nan", "Information_Ratio_with_cost": -0.6038}
+{"name": "BBAND_PCT_POSITION", "expr": "($close-BB_LOWER($close,20))/(BB_UPPER($close,20)-BB_LOWER($close,20)+1e-12)", "Information_Ratio_with_cost": -1.0221}
+{"name": "PULLBACK_ABOVE_LAST_BOTTOM", "expr": "(($close > ZIGZAG_BOTTOM($close,1)) & (TS_PCTCHANGE($close,5) < 0)) ? RANK($close / ZIGZAG_BOTTOM($close,1)) : nan", "Information_Ratio_with_cost": 1.3932}
+{"name": "DOWNTREND_THIRD_BOUNCE", "expr": "((ZIGZAG_TOP_DAYS($close,2) > ZIGZAG_BOTTOM_DAYS($close,1)) & ($close > ZIGZAG_BOTTOM($close,1))) ? RANK($close / ZIGZAG_BOTTOM($close,1)) : nan", "Information_Ratio_with_cost": -1.0869}
+{"name": "FRACTAL_RANGE_BALANCE", "expr": "(TS_RANK($close,10)+TS_RANK($close,30)+TS_RANK($close,90))/3 - 0.5", "Information_Ratio_with_cost": -1.4406}
+{"name": "BB_SQUEEZE_BRK", "expr": "((((BB_UPPER($close, 20) - BB_LOWER($close, 20)) / $close) < 0.04) & ($close > BB_UPPER($close, 20))) ? RANK(($close - BB_UPPER($close, 20)) / BB_UPPER($close, 20)) : 0", "Information_Ratio_with_cost": 0.7449}
+{"name": "ZZ_UP_DOWN_UP_40", "expr": "((ZIGZAG_BOTTOM_DAYS($close,1) > ZIGZAG_TOP_DAYS($close,1)) & ($close > ZIGZAG_BOTTOM($close,1))) ? RANK($close / ZIGZAG_BOTTOM($close,1)) : nan", "Information_Ratio_with_cost": 0.0251}
+{"name": "EXPO_CORR_BREAKDOWN_LONG", "expr": "(((TS_CORR($return,$bench_return,60) < 0.2) & ($return > 0) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(-TS_CORR($return,$bench_return,60), $industry)) : nan)", "Information_Ratio_with_cost": -0.1385}
+{"name": "LT_UP_ST_REBOUND", "expr": "((TS_MEAN($close,120) > TS_MEAN($close,240)) & (TS_PCTCHANGE($close,5) > 0)) ? RANK($close / TS_MEAN($close,120)) : nan", "Information_Ratio_with_cost": -0.1543}
+{"name": "COST_DIST_BREAKUP", "expr": "(($close > $cost_85pct) & ($volume > TS_MEAN($volume,10))) ? RANK($close / $cost_85pct) : nan", "Information_Ratio_with_cost": -1.5809}
+{"name": "DYNAMIC_WINDOW_SPIKE", "expr": "($close-TS_MIN($low, ZIGZAG_LOWEST_BOTTOM_DAYS($low,180)))/(TS_MAX($high, ZIGZAG_HIGHEST_TOP_DAYS($high,180))-TS_MIN($low, ZIGZAG_LOWEST_BOTTOM_DAYS($low,180))+1e-12)", "Information_Ratio_with_cost": -1.4337}
+{"name": "ELG_DOMINANCE_PUMP", "expr": "(((TS_MEAN($buy_elg_vol,5) / TS_MEAN($sell_elg_vol,5)) > 1.3) & (TS_SUM($net_mf_amount,3) > 0)) ? RANK(TS_MEAN($buy_elg_vol,5) / TS_MEAN($sell_elg_vol,5)) : nan", "Information_Ratio_with_cost": 0.348}
+{"name": "MEAN_REVERT_INDUSTRY_NEU", "expr": "-INDUSTRY_NEUTRALIZE(TS_ZSCORE($close,60), $industry)", "Information_Ratio_with_cost": -1.7631}
+{"name": "MOMENTUM_QUALITY", "expr": "R_SQUARE($close,10)*ABS(SLOPE($close,10))", "Information_Ratio_with_cost": -1.032}
+{"name": "GAP_SIZE", "expr": "ABS($open-DELAY($close,1))/DELAY($close,1)", "Information_Ratio_with_cost": -1.1397}

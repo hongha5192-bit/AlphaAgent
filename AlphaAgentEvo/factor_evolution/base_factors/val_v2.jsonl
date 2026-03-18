@@ -1,0 +1,30 @@
+{"name": "ZZ_CONSOLIDATION_IN_UPTREND", "expr": "((ZIGZAG_TOP_DAYS($close,1) > 3) & ($close < ZIGZAG_TOP($close,1)) & ($close > ZIGZAG_BOTTOM($close,1))) ? RANK($close / ZIGZAG_BOTTOM($close,1)) : nan", "Information_Ratio_with_cost": -0.6007}
+{"name": "REL_VOLUME_CORR_SWITCH", "expr": "((DELTA(TS_CORR($volume,$bench_volume,60),10) < 0) & ($return > 0)) ? RANK(-DELTA(TS_CORR($volume,$bench_volume,60),10)) : nan", "Information_Ratio_with_cost": -1.5873}
+{"name": "FLOW_IMBALANCE_PULSE", "expr": "($buy_lg_amount - $sell_lg_amount) / (TS_MEAN($amount,20)+1e-12)", "Information_Ratio_with_cost": -1.9172}
+{"name": "BENCH_ARGMAX_NEAR_HIGH_DIVER", "expr": "((TS_ARGMAX($bench_high,60) <= 3) & ($return > $bench_return)) ? RANK($return - $bench_return) : nan", "Information_Ratio_with_cost": -0.6527}
+{"name": "DDREC_HILO_SPREAD_NARROW_UP", "expr": "(((DELTA(ATR($high,$low,$close,14)/$close,5) < 0) & ($close > TS_MEAN($close,20)) & ($amount > PERCENTILE($amount,0.3))) ? RANK(INDUSTRY_NEUTRALIZE(-DELTA(ATR($high,$low,$close,14)/$close,5), $industry)) : nan)", "Information_Ratio_with_cost": -1.876}
+{"name": "ZZ_CONSOL_THEN_BREAKUP", "expr": "(ABS(ZIGZAG_TOP($close,1) - ZIGZAG_BOTTOM($close,1)) < 0.03 * $close) & ($close > ZIGZAG_TOP($close,1)) ? RANK($close / ZIGZAG_TOP($close,1)) : nan", "Information_Ratio_with_cost": -0.0226}
+{"name": "VWAP_BAND_ZBREAK", "expr": "(((((($close-($amount/$volume))/(TS_STD($close-($amount/$volume),20)+0.0001)) > 1.5) & (TS_MEAN($volume,5) > TS_MEAN($volume,20)) & ($amount > PERCENTILE($amount,0.3)))) ? RANK(INDUSTRY_NEUTRALIZE((($close-($amount/$volume))/(TS_STD($close-($amount/$volume),20)+0.0001)), $industry)) : nan)", "Information_Ratio_with_cost": -1.0312}
+{"name": "COST_PRESSURE_CHANNEL", "expr": "(($close-$cost_85pct)/($cost_85pct-$cost_15pct+1e-12)) - (($close-$cost_15pct)/($cost_85pct-$cost_15pct+1e-12))", "Information_Ratio_with_cost": -1.3041}
+{"name": "TAIL_RISK_AWARE", "expr": "-TS_KURT($return,60)", "Information_Ratio_with_cost": -0.0641}
+{"name": "CLOSE_TO_RANGE_MID", "expr": "$close - (TS_MAX($high,20)+TS_MIN($low,20))/2", "Information_Ratio_with_cost": -2.809}
+{"name": "CHANNEL_SQUEEZE_BREAK", "expr": "(BB_UPPER($close,20)-BB_LOWER($close,20)) / (TS_STD($close,20)+1e-12) * SIGN($close-BB_MIDDLE($close,20)) * -1", "Information_Ratio_with_cost": -0.4883}
+{"name": "RESIDUAL_OUTPERFORM", "expr": "((REGRESI($return,$bench_return,60) > 0) & ($bench_return < 0)) ? RANK(REGRESI($return,$bench_return,60)) : nan", "Information_Ratio_with_cost": -1.4099}
+{"name": "Z_SCORE_TURNAROUND", "expr": "-TS_ZSCORE($close,60) * (TS_STD($close,5)/TS_STD($close,60))", "Information_Ratio_with_cost": -2.2473}
+{"name": "FROM_HIS_LOW_WITH_MF", "expr": "(($close / $his_low > 1.05) & (TS_SUM($net_mf_vol,5) > 0)) ? RANK($close / $his_low) : nan", "Information_Ratio_with_cost": -1.1894}
+{"name": "CONCT_BREAK_RETREAT", "expr": "(DELTA($chip_conct_90,3) > 0.05 & $close > DELAY($close,3)) ? RANK($chip_conct_90) : nan", "Information_Ratio_with_cost": 0.7937}
+{"name": "BB_BREAKDOWN_REBOUND", "expr": "(($close < BB_LOWER($close,20)) & ($close > DELAY($close,1))) ? RANK($close / BB_LOWER($close,20)) : nan", "Information_Ratio_with_cost": -0.0633}
+{"name": "MONEYFLOW_INERTIA", "expr": "TS_MEAN($net_mf_amount,10) / (TS_STD($net_mf_amount,10)+1e-12)", "Information_Ratio_with_cost": -0.6031}
+{"name": "COST_PIVOT_REJECTION", "expr": "(($close<$cost_50pct) & ($close> $cost_15pct)) ? -1 : (($close>$cost_50pct) & ($close<$cost_85pct)) ? 1 : 0", "Information_Ratio_with_cost": -1.9968}
+{"name": "COST_SQUEEZE_BREAK", "expr": "($chip_conct_70<20) ? ($close/$weight_avg-1) : -($close/$weight_avg-1)", "Information_Ratio_with_cost": -0.7276}
+{"name": "COST_BAND_NARROW_FLOW", "expr": "((DELTA((($cost_85pct - $cost_15pct) / $close),5) < 0) & ($net_mf_amount > 0)) ? RANK(-DELTA((($cost_85pct - $cost_15pct) / $close),5)) : nan", "Information_Ratio_with_cost": 0.1169}
+{"name": "MACD_BULLISH", "expr": "((MACD($close,12,26) > 0) & ($close > TS_MEAN($close,10))) ? RANK(MACD($close,12,26)) : nan", "Information_Ratio_with_cost": -1.0946}
+{"name": "CHIP_PRESSURE_RELEASE", "expr": "(($close > $cost_95pct) & ($net_mf_amount > 0)) ? RANK($close / $cost_95pct) : nan", "Information_Ratio_with_cost": -1.3455}
+{"name": "ZIGZAG_CHANNEL_TILT", "expr": "SLOPE(ZIGZAG_HIGHEST_TOP($close,240),5) - SLOPE(ZIGZAG_LOWEST_BOTTOM($close,240),5)", "Information_Ratio_with_cost": -1.1202}
+{"name": "RANGE_CONTRA_SLOPE", "expr": "-(SLOPE($close,10)) * (1 - ($close-TS_MIN($low,20))/(TS_MAX($high,20)-TS_MIN($low,20)+1e-12))", "Information_Ratio_with_cost": 0.0463}
+{"name": "ZZ_TOP_RETEST_FAIL", "expr": "((ABS($close - ZIGZAG_TOP($close,2)) < 0.01 * $close) & ($close < ZIGZAG_TOP($close,2))) ? RANK(ZIGZAG_TOP($close,2) / $close) : nan", "Information_Ratio_with_cost": 0.2857}
+{"name": "SMALLLOT_FLOW", "expr": "(($buy_sm_amount > DELAY($buy_sm_amount,1)) & ($buy_sm_amount > DELAY($buy_sm_amount,2))) ? RANK($buy_sm_amount) : nan", "Information_Ratio_with_cost": -0.7468}
+{"name": "LG_VOL_SPIKE", "expr": "(((TS_MEAN($buy_lg_vol,3) / TS_MEAN($buy_lg_vol,20)) > 2) & (TS_SUM($net_mf_amount,3) > 0)) ? RANK(TS_MEAN($buy_lg_vol,3) / TS_MEAN($buy_lg_vol,20)) : nan", "Information_Ratio_with_cost": 0.5538}
+{"name": "VOLUME_SURGE_POSITION", "expr": "($volume/TS_MEAN($volume,20))(2TS_RANK($close,20)-1)", "Information_Ratio_with_cost": -1.0624}
+{"name": "ZZ_3WAVE_DOWN_240", "expr": "((ZIGZAG_BOTTOM($close,1) < ZIGZAG_BOTTOM($close,2)) & (ZIGZAG_BOTTOM($close,2) < ZIGZAG_BOTTOM($close,3))) ? RANK(ZIGZAG_TOP($close,3) / $close) : nan", "Information_Ratio_with_cost": -1.7704}
+{"name": "ONINTRA_GAPDOWN_REBOUND", "expr": "(((($open/DELAY($close,1)) < 0.98) & ($close > $open) & (TS_MEAN($volume,5) > TS_MEAN($volume,20))) ? RANK(INDUSTRY_NEUTRALIZE(($close/$open)-1, $industry)) : nan)", "Information_Ratio_with_cost": -0.0813}

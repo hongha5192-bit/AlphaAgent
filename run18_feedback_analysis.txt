@@ -1,0 +1,280 @@
+Found 31 feedback files, 31 result files
+
+================================================================================
+Loop 1 (idx=2026-02-21_10-35-15-912642) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both momentum factors (10-day and 20-day) implemented in the experiment have produced results that outperform the SOTA across multiple key metrics. The current results show a less severe maximum drawdown (-0.146088 vs -0.220528), a significantly higher information ratio (1.716625 vs 0.855771), a not
+  EVALUATION: The results support the hypothesis that momentum effects exist in the Vietnam stock market, indicating that recent price trends (whether measured over 10-day or 20-day look-back periods) are indeed pr
+  REASON: Given that both individual momentum factors yield better performance than the SOTA, it suggests that momentum is an effective predictor in this market. However, while the current approach relies on static look-back periods (10-day and 20-day), there is room for refinement. Experimenting with alterna
+  NEW HYPOTHESIS: Integrating or dynamically combining multiple momentum signals (for example, weighted combinations of 10-day and 20-day momentum) may further enhance predictive performance, especially when calibrated
+
+================================================================================
+Loop 2 (idx=2026-02-21_10-36-40-600382) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The combined dynamic factor shows a significantly more adverse performance profile compared to the SOTA. The current factor yields a much larger max drawdown (-0.646344 compared to -0.146088), a negative information ratio (-0.666486 versus 1.716625), and a negative annualized return (-0.121962 versu
+  EVALUATION: The hypothesis that dynamically combining weighted momentum signals from 10-day and 20-day look-back periods enhances short-term return predictions is not supported by the current results. Instead of 
+  REASON: The results suggest that the dynamic weights based on the absolute z-score (over a 10-day window) are overly sensitive to short-term volatility, which may amplify losses when the market undergoes abrupt reversals. Adjusting the window size, applying a smoothing filter, or incorporating additional mo
+  NEW HYPOTHESIS: Refine the dynamic weighting mechanism by considering complementary smoothing or alternative normalization techniques. For example, combining momentum signals with a trend filter or adopting a longer/
+
+================================================================================
+Loop 3 (idx=2026-02-21_10-37-45-835445) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors under the hypothesis result in a significantly deeper maximum drawdown (-0.420449 vs. -0.146088), a substantially lower information ratio (0.437062 vs. 1.716625), reduced annualized return (0.074699 vs. 0.341223), and a lower predictive IC (0.012942 vs. 0.016520) compared to the 
+  EVALUATION: The experimental results do not support the hypothesis. Although the dynamic weighting scheme using smoothed momentum signals and trend filters was expected to mitigate volatility-induced noise, it ha
+  REASON: The current factor implementation uses fixed smoothing periods and trend filter windows (10-day and 20-day momentum, with 20-day smoothing and 20-day z-score adjustments for the trend filter). The subpar performance suggests that these parameter settings may not be ideal for capturing the underlying
+  NEW HYPOTHESIS: A revised dynamic weighting that employs optimized smoothing parameters or alternative trend filter formulations (such as non-linear transformations or asymmetrical weighting) could improve the trade-
+
+================================================================================
+Loop 4 (idx=2026-02-21_10-38-54-138209) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors show a significant deterioration compared to the SOTA. The maximum drawdown is much larger (-0.508750 vs -0.146088), indicating increased risk exposure. Additionally, both the information ratio (0.306126 vs 1.716625) and the annualized return (0.060448 vs 0.341223) are markedly l
+  EVALUATION: The hypothesis proposed that an asymmetrically weighted dynamic momentum factor with a 10-day look-back for smoothing and non-linear trend filter adjustments would better capture momentum while mitiga
+  REASON: The increased drawdown and lower return metrics indicate that the current factor implementation might be too aggressive or miscalibrated for the specific market dynamics. The choice of a 10-day z-score for smoothing might not be optimal, and the fixed asymmetric factors (0.8 for negative momentum in
+  NEW HYPOTHESIS: Consider revising the momentum calculation and smoothing parameters, such as testing different window sizes (e.g., decoupling the momentum and z-score windows) and adjusting the asymmetry factors. For
+
+================================================================================
+Loop 5 (idx=2026-02-21_10-39-59-982182) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors, Decoupled_Momentum_10D_7D_Asym_0.8 and Decoupled_Momentum_20D_7D_Asym_0.8, underperform compared to the SOTA benchmark across key metrics. Specifically, the annualized return (0.074973 vs 0.341223) and information ratio (0.425823 vs 1.716625) are significantly lower, and the IC 
+  EVALUATION: The hypothesis—that a decoupled dynamic momentum factor using a specific 10-day (or 20-day) window with a 7-day rolling z-score smoothing and an asymmetry factor of 0.8 might yield superior performanc
+  REASON: Given that all core metrics (annualized return, information ratio, and IC) show significant deterioration compared to the SOTA, it is possible that the current parameter setting (10-day or 20-day window with 7-day z-score smoothing and an asymmetry factor of 0.8) does not capture the signal dynamics
+  NEW HYPOTHESIS: Adjusting the asymmetry factor and fine-tuning the smoothing window might lead to better performance. A new hypothesis could be: 'A decoupled dynamic momentum factor using a 10-day momentum window com
+
+================================================================================
+Loop 6 (idx=2026-02-21_10-41-04-488403) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Across the evaluated metrics, the current factors underperform compared to the SOTA. The 1-day annualized return is negative (-0.103882 compared to SOTA's 0.341223), the information ratio is substantially lower (-0.627232 vs. 1.716625), and the max drawdown is significantly worse (-0.654847 vs. -0.1
+  EVALUATION: The hypothesis posited that an ensemble decoupled dynamic momentum factor with a 7-day smoothing window and an optimized asymmetry factor (targeting up to 0.9, or adaptively set based on volatility) w
+  REASON: The current methodology uses a fixed 7-day z-score smoothing and a hard threshold for volatility (0.02) to decide between 0.9 and 0.7 as the asymmetry factor. This binary decision and static window might be too rigid in adapting to the market’s dynamic volatility. A continuous function mapping volat
+  NEW HYPOTHESIS: Adjusting the adaptive mechanism may require more granular volatility and weighting schemes. A refined hypothesis is: 'A continuously varying asymmetry factor, calibrated through a non-linear function
+
+================================================================================
+Loop 7 (idx=2026-02-21_10-42-09-616551) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors, when compared to the SOTA, show notably lower performance across key metrics. The annualized return is significantly lower (3.8% vs 34.1%), and the information ratio is weaker (0.27 vs 1.72). The max_drawdown is also much worse (-43.6% vs -14.6%), indicating substantially higher
+  EVALUATION: The hypothesis that incorporating a continuously varying asymmetry factor derived from a non-linear function of recent volatility, combined with an adjustable smoothing window (between 5 and 10 days),
+  REASON: The current configuration with fixed parameters (0.7, 0.2, and a constant smoothing window of either 5 or 10 days) may not be flexible enough to adapt to the nuances of Vietnam's stock market dynamics. The underperformance in terms of annualized return, information ratio, and maximum drawdown sugges
+  NEW HYPOTHESIS: Adjustments in the asymmetry mapping or alternative parameter configurations could improve performance. For instance, using adaptive non-linear parameters or exploring a mid-range smoothing window (e.
+
+================================================================================
+Loop 8 (idx=2026-02-21_10-43-15-671866) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors, both with 7-day and 5-day rolling z-score smoothing, underperformed when compared to the SOTA results. Specifically, the annualized return (15.5% vs. 34.1%), information ratio (0.87 vs. 1.72), and max drawdown (-21.1% vs. -14.6%) were all worse than SOTA, while the IC was only s
+  EVALUATION: The hypothesis – that a decoupled momentum factor with a 10-day look-back, a fixed 7-day rolling z-score smoothing, and a non-linear adaptive asymmetry mapping tuned to mid-range volatility will bette
+  REASON: The current implementation, despite the sound theoretical basis, underperforms the SOTA metrics. This indicates that while the framework of using a decoupled momentum measure with adaptive asymmetry is promising, further exploration into the optimal look-back period, smoothing window, and non-linear
+  NEW HYPOTHESIS: Refining the decoupled momentum factor by introducing adaptive smoothing window sizes and re-tuning the asymmetry mapping parameters could better align the factor with momentum signals and improve ris
+
+================================================================================
+Loop 9 (idx=2026-02-21_10-44-26-021186) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both implemented factors—Decoupled_Momentum_Asym_Nonlinear_10D_7D and Decoupled_Momentum_AsymPiecewise_10D_7D—consistently underperform compared to the SOTA results. Notably, the current factors show a significantly higher (worse) max drawdown (-0.454117 vs -0.146088), a negative information ratio (
+  EVALUATION: The target hypothesis relies on an adaptive smoothing window (between 5 and 10 days) and a recalibrated non-linear asymmetry mapping, yet the factors contest the hypothesis as they use a fixed 7-day s
+  REASON: The primary limitation observed is the lack of adaptivity in the smoothing window and the discrete nature of the non-linear mapping. By incorporating an adaptive window, the model can better respond to changing volatility conditions, and a continuous mapping approach would likely retune sensitivity 
+  NEW HYPOTHESIS: Implementing an adaptive smoothing window that dynamically shifts between 5 and 10 days according to real-time mid-range volatility, in conjunction with a continuously tunable non-linear asymmetry map
+
+================================================================================
+Loop 10 (idx=2026-02-21_11-05-39-851459) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The experimental results indicate that both factors underperform the SOTA benchmarks across all evaluated metrics. The current factors exhibit a significantly worse max_drawdown (-0.538432 vs -0.146088), a strongly negative information ratio (-0.463573 vs 1.716625), a negative annualized return (-0.
+  EVALUATION: The current results refute the target hypothesis. Although the idea of a decoupled momentum with adaptive smoothing and a non-linear logistic asymmetry mapping is conceptually attractive for balancing
+  REASON: The negative annualized return and adverse risk metrics (information ratio and max_drawdown) strongly suggest that the current parameter settings may be causing either over-smoothing or overreaction to volatility signals. Exploring parameter sensitivity ranges, such as adjusting the midpoint and ste
+  NEW HYPOTHESIS: A potential refinement could be to recalibrate the logistic function parameters (both for the asymmetry damping/amplification and for adaptive weighting) to better match the volatility dynamics and ma
+
+================================================================================
+Loop 11 (idx=2026-02-21_11-10-49-404528) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current implemented factor (Adaptive_Decoupled_Momentum_Logistic_Price_10D) underperforms compared to the SOTA across the key performance metrics. The maximum drawdown is larger (more negative), and both the information ratio and annualized return are substantially lower. The IC is also lower th
+  EVALUATION: The experimental results do not fully support the hypothesis that the adaptive decoupled momentum approach, even when integrated with dynamic logistic mapping, can effectively balance momentum capture
+  REASON: The SOTA results outperform the current factor on annualized return, information ratio, and lower drawdown, suggesting that while the model's theoretical approach is innovative, the parameterization (e.g., fixed logistic slope of 5 and the adaptive window calculated using current thresholds) might b
+  NEW HYPOTHESIS: Fine-tuning the adaptive components—specifically, recalibrating the smoothing window parameters and adjusting the logistic slope—could yield a more favorable balance between momentum capture and noise
+
+================================================================================
+Loop 12 (idx=2026-02-21_11-12-08-463996) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both implemented factors—the Adaptive_Momentum_Logistic_10D and the Decoupled_Momentum_AdaptiveSmoothing_10D—exhibit inferior performance when compared to the current SOTA benchmark. Specifically, the current experiment shows a significantly worse annualized return (0.0426 versus 0.3412) and a lower
+  EVALUATION: The hypothesis aimed at using a 10-day look-back momentum factor with adaptive smoothing and a moderated logistic asymmetry mapping was intended to enhance signal retention and suppress market noise. 
+  REASON: The current comparative metrics reveal that while the theoretical modifications (adaptive logistic mapping and volatility-sensitive smoothing) are conceptually appealing, they did not translate into practical performance gains. The annualized return and information ratio are significantly lower, sug
+  NEW HYPOTHESIS: Refining the adaptive component by more finely tuning both the volatility measure and the logistic function parameters—possibly by exploring alternative volatility window sizes (e.g., 5-day or 14-day 
+
+================================================================================
+Loop 13 (idx=2026-02-21_11-13-35-608363) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both the Adaptive_Momentum_Logistic_Opt_10D and Adaptive_Momentum_Simple_10D factors underperformed compared to the SOTA. In particular, the annualized returns are negative (-6.83% per year) versus a positive 34.12% for SOTA. The information ratio is substantially lower (and even negative) compared 
+  EVALUATION: The hypothesis posited that a decoupled momentum factor using a 10-day look-back, coupled with a hybrid adaptive smoothing (blending 5-day and 10-day z-scores weighted by mid-range volatility) and a r
+  REASON: The deterioration in performance across all metrics indicates that the current parameter settings and transformation functions might be overcorrecting for noise, possibly leading to signal attenuation. Adjustments in the volatility normalization (currently fixed between 0.01 and 0.03) and a thorough
+  NEW HYPOTHESIS: A refined decoupled momentum factor, which maintains the 10-day look-back momentum calculation but employs a more conservatively calibrated adaptive smoothing mechanism and a less aggressive logistic 
+
+================================================================================
+Loop 14 (idx=2026-02-21_11-14-45-848434) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current results show a significantly worse performance compared to the SOTA results. The max_drawdown is substantially larger in magnitude (-0.531926 vs -0.146088), the information ratio is negative (-0.382642 vs 1.716625), and the annualized return is negative (-0.075316 vs 0.341223). The IC is
+  EVALUATION: The current results refute the hypothesis. The proposed decoupled momentum factor, which utilizes a 10-day look-back with adaptive smoothing via a fixed 7-day rolling z-score and a logistic asymmetry 
+  REASON: The drastically poorer performance suggests that the chosen parameters (10-day look-back, 7-day smoothing, slope 3.5) may be too conservative in terms of noise suppression, resulting in a signal that is excessively dampened. Re-testing with alternative window sizes or logistic slopes could help pres
+  NEW HYPOTHESIS: Adjusting the adaptive smoothing mechanism by either re-calibrating the rolling window size (for example, testing 5-day or 9-day windows) or altering the logistic transformation parameter (using a slo
+
+================================================================================
+Loop 15 (idx=2026-02-21_11-16-00-187465) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both implemented factors, Decoupled_Momentum_AdaptiveSmoothing_7D_Logistic_3_10D and Decoupled_Momentum_AdaptiveSmoothing_9D_Logistic_2_5_10D, underperformed the SOTA experiment across key metrics. Specifically, the annualized return (0.0713 vs. 0.3412), information ratio (0.1995 vs. 1.7166), and IC
+  EVALUATION: The hypothesis suggests that combining a 10-day look-back momentum with adaptive smoothing (using granular rolling window sizes) and a dynamically tuned logistic asymmetry mapping adjusted by mid-rang
+  REASON: The current factors use fixed parameters, which might have limited their ability to respond to changing market conditions. Observing significant underperformance relative to SOTA across critical evaluation metrics (annualized return, information ratio, max drawdown, and IC), it becomes apparent that
+  NEW HYPOTHESIS: A dynamically adaptive momentum factor that continuously tunes both the rolling window size for smoothing and the logistic slope in response to real-time volatility conditions might capture momentum m
+
+================================================================================
+Loop 16 (idx=2026-02-21_11-17-35-121287) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factor (Adaptive_Momentum_Logistic_v1) underperforms significantly compared to the SOTA results. In particular, the annualized return is extremely low (0.000358 vs 0.341223), the max_drawdown is much worse (-0.441741 vs -0.146088), and both the information ratio (0.002107 vs 1.716625) an
+  EVALUATION: The hypothesis that a decoupled momentum factor with a dynamically adaptive smoothing mechanism and volatility-adjusted logistic asymmetry mapping can better capture momentum signals while reducing no
+  REASON: The current adaptive mechanism seems to over-adjust the momentum signal in an attempt to capture market volatility, possibly resulting in an amplified negative bias during high volatility periods. The significant degradation in both return and risk metrics suggests that the parameter sensitivity nee
+  NEW HYPOTHESIS: A refined adaptive momentum factor that employs a less aggressive volatility adjustment—by narrowing the dynamic range of the blending weight for Δ5 and Δ10, and retuning the logistic mapping paramete
+
+================================================================================
+Loop 17 (idx=2026-02-21_11-19-20-185487) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current experiment with the decoupled momentum factors demonstrates inferior performance compared to the SOTA. Specifically, the annualized return and information ratio are substantially lower, and the max drawdown is significantly worse. Although the IC is in a similar range, the overall perfor
+  EVALUATION: The hypothesis posited that a decoupled momentum factor with a 10-day look-back, adaptive smoothing (blending 5- and 10-day z-scores weighted by mid-range volatility), and a logistic mapping with a fi
+  REASON: The most critical metrics – annualized return and information ratio – point to the current factor's inability to capture sufficient upward momentum or to mitigate downturn risks effectively. The deeper max drawdown further indicates that the factor may be lagging in responsiveness to market shifts. 
+  NEW HYPOTHESIS: Adjusting the adaptive smoothing mechanism and the logistic function parameters may yield improved performance. For example, moderating the logistic mapping slope closer to 3.0 (or exploring a slope b
+
+================================================================================
+Loop 18 (idx=2026-02-21_11-21-39-656081) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both Adaptive_Momentum_Logistic_10D_v1 and Hybrid_Momentum_Logistic_10D_v2 factors have underperformed compared to the SOTA results. Specifically, the annualized_return (0.027662 vs 0.341223) and information_ratio (0.136341 vs 1.716625) are significantly lower, while the max_drawdown (-0.518138 vs -
+  EVALUATION: The current experimental results do not support the target hypothesis that a decoupled momentum factor with a 10-day look-back and a moderately adaptive smoothing mechanism (using a volatility-derived
+  REASON: The current approach uses fixed window sizes (6-day and 8-day) and a fixed logistic slope of 3.0, which may not capture the nuanced shifts in market volatility or regime changes in Vietnam’s stock market. The underperformance in key metrics suggests that the simple blending weighted by mid-range vol
+  NEW HYPOTHESIS: A dynamic adaptation mechanism that not only adjusts the rolling window continuously based on multiple volatility proxies (e.g., a combination of closing price volatility and intraday range volatility
+
+================================================================================
+Loop 19 (idx=2026-02-21_11-24-06-487535) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: All evaluated metrics show the current factors underperforming compared to the SOTA result. Specifically, the current factors have a larger max drawdown (-0.333293 vs. -0.146088), a lower information ratio (0.520734 vs. 1.716625), a lower annualized return (0.084303 vs. 0.341223), and a lower IC (0.
+  EVALUATION: The hypothesis proposed that a decoupled momentum factor with a multi-volatility guided continuously adaptive smoothing mechanism and a dynamically variable logistic asymmetry mapping may robustly cap
+  REASON: The underperformance suggests that the current implementation, with fixed logistic slopes and specific rolling window sizes (6-day, 8-day, and 7-day for different factors), might not be capturing the true intraday volatility and regime shifts as effectively as needed. Considering the sensitivity of 
+  NEW HYPOTHESIS: A re-optimized version of the adaptive momentum factor might improve performance by fine-tuning the relative volatility weight (w) and exploring a broader or more adaptive logistic slope range. Additi
+
+================================================================================
+Loop 20 (idx=2026-02-21_11-28-59-084445) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current results, aggregating metrics from both the Dual_Volatility_AdaptiveMomentum_10D and Hybrid_Intraday_Momentum_10D implementations, show a significant deterioration compared to the SOTA results. Specifically, the annualized return is negative (-0.008657) compared to a robust positive value
+  EVALUATION: The target hypothesis posited that a decoupled momentum factor with dynamic adaptive smoothing, combining dual volatility signals and a logistic asymmetry mapping, would better capture momentum signal
+  REASON: The current implementation blends 7-day and 8-day TS_ZSCOREs with weights derived from intraday range volatility and modulates the logistic slope adaptively based on the z-score of the closing price. However, the combined sensitivity from these dynamic elements may be introducing excessive noise or 
+  NEW HYPOTHESIS: A refined momentum factor that more carefully calibrates its dynamic smoothing windows and logistic mapping parameters—possibly exploring a wider range of window combinations (e.g., incorporating wind
+
+================================================================================
+Loop 21 (idx=2026-02-21_11-35-04-449044) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Across all evaluated metrics—max_drawdown, information ratio, annualized return, and IC—the current factors (v1 and v2) underperform compared to the SOTA results. Specifically, the current factors exhibit a deeper max drawdown (more negative), a lower information ratio, a lower annualized return, an
+  EVALUATION: The experimental results refute the target hypothesis. Although the design of a decoupled momentum factor with a 10-day look-back that optimizes between two smoothing windows and applies a fixed logis
+  REASON: The significant gap in performance metrics suggests that the fixed blending approach and the predetermined logistic slope of 3.0 may be too rigid to capture the dynamics of the Vietnam stock market. Adjusting the logistic mapping parameters or replacing the fixed slope with an adaptive mechanism may
+  NEW HYPOTHESIS: Refine the decoupled momentum factor by not only adjusting the smoothing window selection but also by exploring alternative logistic mapping slopes, potentially incorporating an adaptive slope paramet
+
+================================================================================
+Loop 22 (idx=2026-02-21_11-59-15-277748) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The performance metrics of both implemented factors show significant deterioration compared to the SOTA. Specifically, the current annualized return (0.061874) and information ratio (0.369750) are substantially lower than the SOTA results (0.341223 and 1.716625, respectively). Additionally, while th
+  EVALUATION: The hypothesis suggests that a decoupled momentum factor leveraging optimal smoothing window sizes, dual-volatility weighting, and logistic asymmetry with an adaptive slope (±0.5 around 3.0) would bet
+  REASON: The relatively poor performance across all evaluation metrics indicates that the current fixed-slope logistic asymmetry and limited candidate windows are insufficient to capture the desired momentum signal robustly. Incorporating an adaptive slope mechanism and including the full range of candidate 
+  NEW HYPOTHESIS: Adapting the momentum factor to include an expanded candidate set of smoothing windows (including 10-day), implementing a dual-volatility weighting that rigorously captures both closing price and intr
+
+================================================================================
+Loop 23 (idx=2026-02-21_12-02-15-916952) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Across all metrics, the current dual-factor results are inferior to the SOTA benchmarks. The maximum drawdown is significantly larger (more negative), the information ratio and annualized return are markedly lower, and the IC is reduced compared to SOTA.
+  EVALUATION: The hypothesis that decoupled momentum factors with adaptive logistic mapping and dual-volatility weighting would better capture momentum signals and mitigate noise in Vietnam's stock market is not su
+  REASON: Current metrics show that the proposed decoupled momentum factors have a higher max drawdown, lower information ratio, lower annualized return, and lower IC compared with the SOTA. This suggests that while the adaptive elements are conceptually sound, the parameter choices (such as the fixed initial
+  NEW HYPOTHESIS: Refine the factor by either varying the weighting scheme for the volatility measure or by exploring alternative logistic mapping parameterizations. For example, consider testing dynamic adjustment of 
+
+================================================================================
+Loop 24 (idx=2026-02-21_12-06-28-745707) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors, Decoupled_Momentum_10D_Smoothed7_AdaptiveLogistic and Decoupled_Momentum_10D_Smoothed10_AdaptiveLogistic, underperform the SOTA benchmarks. The max drawdown is substantially larger (-0.660567 vs. -0.146088), the information ratio is negative versus a positive 1.716625, and the a
+  EVALUATION: The hypothesis that a decoupled momentum factor with a 10-day look-back, incorporating smoothing windows of 7 or 10 days with adaptive logistic mapping and extra normalization for volatility, can impr
+  REASON: The current implementation shows that while the factor concept is theoretically attractive, its empirical performance suffers due to high drawdown and negative returns. This indicates that the logistic transformation and the method used to incorporate intraday range volatility may be overly aggressi
+  NEW HYPOTHESIS: Adjusting the smoothing window length and refining the adaptive logistic mapping parameters, along with exploring alternative normalization techniques (such as using volatility scaling via a weighted 
+
+================================================================================
+Loop 25 (idx=2026-02-21_12-32-58-700244) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors underperform compared to the SOTA results on all key metrics. The annualized return is negative (-0.100704) versus the SOTA's positive return (0.341223), the max drawdown is significantly worse (-0.561755 compared to -0.146088), the information ratio is much lower (-0.590990 vers
+  EVALUATION: The hypothesis posits that a decoupled momentum factor using a 10-day look-back with a smoothing window (tested with values from 7 to 10) combined with an adaptively tuned logistic mapping and weighte
+  REASON: The combined results indicate that the factor constructions, as currently implemented, are not effective at capturing the desired momentum signal. The negative annualized return and severe drawdown suggest that the factor might be too reactive to noise or overfitting short-term volatility data, whil
+  NEW HYPOTHESIS: Adjusting the sensitivity of the adaptive logistic mapping beyond ±0.3 and experimenting with alternative formulations for the composite volatility measure (for example, other weighting schemes or inc
+
+================================================================================
+Loop 26 (idx=2026-02-21_12-34-35-472295) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current decoupled momentum factors underperform compared to the SOTA benchmark. The annualized return (- current: 2.25% vs SOTA: 34.12%) and the information ratio (current: 0.14 vs SOTA: 1.72) are substantially lower, while the max_drawdown is significantly worse (current: -36.22% vs SOTA: -14.6
+  EVALUATION: The hypothesis that a decoupled momentum factor using a 10-day look-back, adaptive logistic asymmetry, and individually tested smoothing windows (with the candidate factors using 7-day and 10-day smoo
+  REASON: The results suggest that the current parameter settings—specifically the selection of the smoothing windows (7-day and 10-day) and the adaptive logistic tuning based on a 3-day return—may not be optimal for capturing momentum in Vietnam's stock market. The significant deterioration in return perform
+  NEW HYPOTHESIS: Refine the momentum factor by either re-adjusting the candidate smoothing window (explore 6, 8, or 9 days rather than 7 or 10) or by modifying the adaptive logistic parameters (expanding or shifting t
+
+================================================================================
+Loop 27 (idx=2026-02-21_12-38-47-273119) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: Both factors, Adaptive_Logistic_Momentum_Factor_7D and Adaptive_Logistic_Momentum_Factor_9D, are implemented, but the combined current results show that the metrics are deteriorated relative to the SOTA. Specifically, the annualized return and information ratio are significantly lower, and the max_d
+  EVALUATION: The hypothesis that incorporating a decoupled momentum factor with adaptive logistic mapping and candidate smoothing windows from {6,7,8,9} would improve momentum signal capture and noise suppression 
+  REASON: The current factors use a 10-day look-back with fixed smoothing windows (7-day and 9-day) and specific weights for blending volatility measures. The deterioration in performance suggests that these parameter settings (e.g., logistic baseline of 3.0 with modifiers 0.5 and 0.4, and the choice of using
+  NEW HYPOTHESIS: Adjusting the adaptive logistic asymmetry parameters and smoothing window weighting scheme, possibly by re-calibrating the slope adjustment sensitivity (e.g., exploring a wider range around 3.0 and di
+
+================================================================================
+Loop 28 (idx=2026-02-21_12-50-05-298665) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factor implementations (both 7-day and 9-day versions) underperform compared to the SOTA benchmarks. Specifically, the annualized return (0.020622 vs 0.341223) and information ratio (0.140395 vs 1.716625) are significantly lower, and the max drawdown is notably worse (-0.313825 vs -0.146
+  EVALUATION: While the underlying concept of a decoupled momentum factor that incorporates adaptive logistic transformation is theoretically appealing, the current parameter configuration (10-day look-back with ca
+  REASON: The current setup with an adaptive adjustment range of ±0.4 may be too narrow to accurately capture the market dynamics, especially when filtered by a 3-day return volatility metric normalized by volume volatility. Expanding this range to ±0.6, as suggested in the target hypothesis, could provide a 
+  NEW HYPOTHESIS: A decoupled momentum factor that employs a 10-day look-back using a smoothing window optimally tuned (potentially testing a candidate set including 7, 8, and 9 days), combined with a composite weighti
+
+================================================================================
+Loop 29 (idx=2026-02-21_12-58-18-874577) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current combined results show significant deterioration relative to SOTA. Specifically, the annualized return has turned negative (-0.087155 vs 0.341223), the information ratio is negative (-0.425594 vs 1.716625), and the maximum drawdown is substantially larger (-0.498970 vs -0.146088). The IC 
+  EVALUATION: The hypothesis posited that a decoupled momentum factor using a dynamically selected smoothing window combined with an adaptive logistic mapping would better filter noise and capture true momentum. Ho
+  REASON: The deterioration in key metrics, particularly in annualized return and information ratio, suggests that the current parameter settings in the composite volatility calculation and the logistic transformation are not robust under market conditions in Vietnam's stock market. The current use of an 8-da
+  NEW HYPOTHESIS: Recalibrate the factor by refining the composite volatility measure and the adaptive logistic mapping. Specifically, explore alternative weighting schemes for the intraday range volatility, closing pr
+
+================================================================================
+Loop 30 (idx=2026-02-21_13-00-23-878293) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factors, both using candidate smoothing windows of 7 and 8 days with adaptive logistic transformation, underperform compared to the SOTA results on key metrics. Specifically, the annualized return is significantly lower (0.0743 vs. 0.3412), the information ratio is reduced (0.4270 vs. 1.
+  EVALUATION: The hypothesis stated that a decoupled momentum factor incorporating a composite volatility measure and an adaptively tuned logistic transformation would filter noise and capture true momentum signals
+  REASON: The key components of your factor—the candidate smoothing window, composite volatility measure, and adaptive logistic transformation—are each sensitive to parameter selection. The current choice (7 and 8 days windows, with ±0.6 tuning range) may not be optimal for noise filtering, as indicated by th
+  NEW HYPOTHESIS: A recalibrated momentum factor that explores a broader range of candidate smoothing window parameters (such as 6, 9, or 10 days) and adjusts the adaptive logistic transformation more dynamically (e.g.
+
+================================================================================
+Loop 31 (idx=2026-02-21_13-10-49-986477) | IR=N/A
+================================================================================
+  HYPOTHESIS: 
+  OBSERVATIONS: The current factor results show significantly inferior performance compared to the SOTA experiments. Specifically, the annualized return is negative (-2.6% vs. 34.1% annualized return for SOTA), the information ratio is negative (-0.13 vs. 1.72 for SOTA), the max drawdown is substantially larger in 
+  EVALUATION: The hypothesis positing that a decoupled momentum factor with a 10-day look-back and candidate smoothing windows weighted by a composite volatility measure, along with an adaptive logistic transformat
+  REASON: The aggregated method currently uses a broader range of candidate smoothing windows ({6, 7, 8, 9, 10}) than proposed, which may dilute the targeted momentum signal and introduce unwanted noise. Additionally, the composite volatility weighting scheme (0.5/0.5 for the aggregated factor versus 0.55/0.4
+  NEW HYPOTHESIS: Refine the factor by strictly using the candidate smoothing windows {6, 9, 10} as originally hypothesized; consider adjusting the weighting of the composite volatility measure to better reflect regime

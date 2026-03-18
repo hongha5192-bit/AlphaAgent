@@ -1,0 +1,42 @@
+# Large data and logs
+git_ignore_folder/
+log/
+pickle_cache/
+QuantaAlpha-main/
+mlruns/
+top100_quarterly/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Qlib data
+~/.qlib/
+*.h5
+*.pkl
+
+# Model weights
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Large CSVs
+vn100_all_ohlcv.csv
