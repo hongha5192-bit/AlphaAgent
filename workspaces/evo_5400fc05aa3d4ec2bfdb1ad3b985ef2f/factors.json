@@ -1,0 +1,20 @@
+[
+  {
+    "name": "evo_OPEN0",
+    "expr": "TS_MEAN($close/$open, 15)",
+    "IR_proxy": 0.9249,
+    "seed_name": "OPEN0"
+  },
+  {
+    "name": "evo_KMID2",
+    "expr": "($close-$open)/($high-$low+1e-12)",
+    "IR_proxy": 0.5517,
+    "seed_name": "KMID2"
+  },
+  {
+    "name": "evo_KSFT2",
+    "expr": "TS_MEAN((2*$close - $high - $low) / ($high - $low + 1e-12), 20)",
+    "IR_proxy": 0.5509,
+    "seed_name": "KSFT2"
+  }
+]

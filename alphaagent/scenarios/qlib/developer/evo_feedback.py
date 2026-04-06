@@ -65,7 +65,7 @@ class EvoFeedback(HypothesisExperiment2Feedback):
 
         # Build streak info from recent history
         streak_info = []
-        for h, e, fb in trace.hist[-5:]:
+        for h, e, fb in trace.hist[-10:]:
             streak_info.append({
                 "round": len(streak_info) + 1,
                 "decision": fb.decision,

@@ -1,0 +1,20 @@
+,0
+1day.excess_return_without_cost.std,0.014220998141543496
+1day.pos,0.0
+1day.pa,0.0
+Rank IC,0.027382027259281443
+1day.ffr,0.999
+1day.excess_return_without_cost.information_ratio,1.1521173728623437
+1day.excess_return_with_cost.information_ratio,0.8591405638937072
+ICIR,0.10700449551968848
+l2.train,0.9872478591013027
+1day.excess_return_without_cost.max_drawdown,-0.2513990169129876
+1day.excess_return_with_cost.max_drawdown,-0.28891360946102795
+1day.excess_return_without_cost.mean,0.001062033770331515
+IC,0.017443186898209007
+l2.valid,0.9882636556164792
+1day.excess_return_with_cost.mean,0.0007925207786783045
+1day.excess_return_with_cost.annualized_return,0.18861994532543647
+1day.excess_return_without_cost.annualized_return,0.25276403733890057
+Rank ICIR,0.17257102400452315
+1day.excess_return_with_cost.std,0.014230983384376679

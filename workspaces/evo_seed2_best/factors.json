@@ -1,0 +1,8 @@
+[
+  {
+    "name": "evo_Downside_Adjusted_Momentum_10D_VolNormStd5",
+    "expr": "(TS_SUM($return, 10) < PERCENTILE(TS_SUM($return, 10), 0.15)) ? (-TS_SUM($return, 10) * $volume / (TS_MEAN($volume, 20) + 1e-8) / (TS_STD($return, 5) + 1e-8)) : 0",
+    "IR_proxy": 0.9502,
+    "seed_name": "Downside_Adjusted_Momentum_10D"
+  }
+]

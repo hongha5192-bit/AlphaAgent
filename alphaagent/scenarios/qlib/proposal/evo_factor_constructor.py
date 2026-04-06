@@ -18,7 +18,7 @@ class EvoFactorConstructor(AlphaAgentHypothesis2FactorExpression):
 
         # Collect recent expressions as diversity hints
         recent_expressions = []
-        for h, exp, fb in trace.hist[-5:]:
+        for h, exp, fb in trace.hist[-10:]:
             for task in exp.sub_tasks:
                 expr = getattr(task, "factor_expression", "")
                 if expr:
